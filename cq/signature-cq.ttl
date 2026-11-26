@@ -1,0 +1,85 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#signature-cq> a owl:Ontology ;
+    rdfs:comment "Competency questions for the signature module. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used on an entailment."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-element-is-xml-element> a cq:Question ;
+    cq:id "element-is-xml-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK { xmldsig:exampleSignature a xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-value-is-quality> a cq:Question ;
+    cq:id "value-is-quality" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+        ASK {
+          xmldsig:exampleValue a gufo:Quality ;
+            xmldsig:hasEncodedValue "AQID"^^xsd:base64Binary ;
+            xmldsig:inheresInSignature xmldsig:exampleSignature .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-signing-is-event> a cq:Question ;
+    cq:id "signing-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          xmldsig:exampleSigning a gufo:Event ;
+            xmldsig:appliesCanonicalization xmldsig:exampleInclusive .
+          xmldsig:exampleInclusive a c14n:Canonicalization .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-data-object-aligns> a cq:Question ;
+    cq:id "data-object-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK { xmldsig:DataObject markup:alignsWith xml1:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-value-disjoint-signing> a cq:Question ;
+    cq:id "value-disjoint-signing" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmldsig:SignatureValue ;
+    cq:right xmldsig:Signing .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-value-is-not-signing> a cq:Question ;
+    cq:id "value-is-not-signing" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+        xmldsig:bothValueAndSigning a xmldsig:SignatureValue , xmldsig:Signing .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-declaration-disjoint-element> a cq:Question ;
+    cq:id "declaration-disjoint-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmldsig:SignatureElement ;
+    cq:right xmldsig:signatureElementDeclaration .

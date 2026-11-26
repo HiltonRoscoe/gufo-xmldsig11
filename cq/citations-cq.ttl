@@ -1,0 +1,51 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#citations-cq> a owl:Ontology ;
+    rdfs:comment "Citation records. XML Signature 2.0 stays a Candidate Recommendation of 24 January 2012. Differing editions are not imported by this module."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-core2-recorded> a cq:Question ;
+    cq:id "core2-recorded" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xmldsig:citedCore2 cit:citedEdition "XML Signature Syntax and Processing Version 2.0, Candidate Recommendation 24 January 2012" .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-xml-editions-match> a cq:Question ;
+    cq:id "xml-editions-match" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xmldsig:citedXml10 cit:citedEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+          <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-c14n11-editions-match> a cq:Question ;
+    cq:id "c14n11-editions-match" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          xmldsig:citedC14n11 cit:citedEdition "Canonical XML Version 1.1, 2 May 2008" ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> .
+          <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> cit:modeledEdition "Canonical XML Version 1.1, 2 May 2008" .
+        }
+        """ .

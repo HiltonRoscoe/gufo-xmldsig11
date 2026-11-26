@@ -1,0 +1,406 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+#
+# XML 1.0 Fifth Edition, 26 November 2008, is the cited edition and the
+# modeled edition. No owner axiom of xml1:Element is false of a signature
+# element: the element has exactly one element type, and tags are not omitted.
+# xmldsig:SignatureSyntaxElement is a narrowing. It is not markup:alignsWith.
+# This owner axiom is false of a data object: a document has exactly one
+# document element and exactly one document type. A data object may be octets
+# that are not an XML document. Alignment is ontology/alignment.ttl.
+# This module does not declare xml1:Element or xml1:Document.
+#
+# Canonicalization. The imported classes c14n:Canonicalization,
+# c14n:InclusiveCanonicalization, and c14n:ExclusiveCanonicalization are events.
+# This module does not redeclare them and does not subclass a document with them.
+# Canonical XML 1.0, 15 March 2001, is not the inclusive event of 2 May 2008.
+#
+# Structures. An element declaration is xsdstr:ElementDeclaration, a powertype
+# over infoset:ElementInformationItem. This module does not redeclare that
+# class, the information item, or a datatype class. The declaration is not an
+# element. The Signature element is not that declaration.
+#
+# Algorithms are citations. RSA, HMAC, SHA, DSA, and ECDSA are not implemented
+# here. XML Signature 2.0, Candidate Recommendation 24 January 2012, is not
+# axiomatized.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#signature> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmldsig#> ;
+    dc:title "gUFO-XML Signature 1.1 signature syntax and signing"@en ;
+    rdfs:comment """
+        Domain module. The publication is the 11 April 2013 Recommendation.
+        A signature value is a quality. The signing is an event.
+        Canonicalization is the imported event. Element declarations are the
+        imported powertype. Algorithms are not implemented in this module.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The document is the Recommendation. The language is the rule-set.
+# ---------------------------------------------------------------------------
+
+xmldsig:XmlSignatureRecommendation a owl:Class , owl:NamedIndividual , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XML Signature 1.1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XML Signature syntax and processing. The tracked edition is 11 April 2013. XML Signature 2.0 is a later Candidate Recommendation and is not this publication."@en ;
+    rdfs:comment "Object, then SubKind. The parent is markup:Recommendation. This publication is the document. A signature value is not this publication, and the signing is not this publication."@en ;
+    cov:clauseNumber "title" ;
+    cov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    cov:clauseNumber "sec-Introduction" .
+
+xmldsig:XmlSignatureLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XML Signature 1.1 language"@en ;
+    skos:definition "The rule-set of signature syntax and processing stated by the 11 April 2013 Recommendation. The recommendation is an object. This language is the abstract individual those rules define."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a second publication."@en ;
+    cov:clauseNumber "abstract" .
+
+xmldsig:SignatureNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "signature namespace"@en ;
+    skos:definition "A namespace URI that this Recommendation assigns to signature syntax or to algorithm identifiers it controls."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an expanded-name class from the Namespaces ontology, which this module does not import."@en ;
+    cov:clauseNumber "sec-Versions" .
+
+# ---------------------------------------------------------------------------
+# Syntax elements. Narrowing of the XML element. Not a document.
+# ---------------------------------------------------------------------------
+
+xmldsig:SignatureSyntaxElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "signature syntax element"@en ;
+    skos:definition "An XML element in the signature syntax. It has one element type, and its tags are not omitted."@en ;
+    rdfs:comment "Object, then SubKind. No owner axiom of xml1:Element is false of this class. The cited edition and the modeled edition are both XML 1.0 Fifth Edition, 26 November 2008, so this is a subclass and not markup:alignsWith. It is not a subclass of xml1:Document."@en ;
+    cov:clauseNumber "sec-CoreSyntax" .
+
+xmldsig:SignatureElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    owl:disjointWith xmldsig:signatureElementDeclaration ;
+    rdfs:label "Signature element"@en ;
+    skos:definition "The element that carries signed information, a signature value, and optional key information and objects."@en ;
+    rdfs:comment "Object, then SubKind. The element is not the signing event and not the element declaration."@en ;
+    cov:clauseNumber "sec-Signature" .
+
+xmldsig:SignedInfoElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "SignedInfo element"@en ;
+    skos:definition "The element that gathers the canonicalization method, the signature method, and the references that are signed."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-SignedInfo" .
+
+xmldsig:CanonicalizationMethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "CanonicalizationMethod element"@en ;
+    skos:definition "The element that names which canonicalization a signing applies. The element is not the canonicalization event."@en ;
+    rdfs:comment "Object, then SubKind. Canonical XML 1.1 and Exclusive XML Canonicalization are c14n:InclusiveCanonicalization and c14n:ExclusiveCanonicalization. Those classes are not redeclared. Canonical XML 1.0 is a citation and is not the 2 May 2008 event. None of these is a subclass of a document."@en ;
+    cov:clauseNumber "sec-CanonicalizationMethod" .
+
+xmldsig:SignatureMethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "SignatureMethod element"@en ;
+    skos:definition "The element that names the signature algorithm by a URI. The element does not implement that algorithm."@en ;
+    rdfs:comment "Object, then SubKind. RSA, DSA, ECDSA, and HMAC remain citations."@en ;
+    cov:clauseNumber "sec-SignatureMethod" .
+
+xmldsig:ReferenceElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "Reference element"@en ;
+    skos:definition "The element that identifies a data object, the transforms applied to it, and the digest of the result."@en ;
+    rdfs:comment "Object, then SubKind. The URI is a literal on this element, not a second URI class."@en ;
+    cov:clauseNumber "sec-Reference" ;
+    cov:clauseNumber "sec-URI" .
+
+xmldsig:TransformsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "Transforms element"@en ;
+    skos:definition "The element that lists the transforms applied to a referenced data object before it is digested."@en ;
+    rdfs:comment "Object, then SubKind. Each transform algorithm is cited. The list element is not the transform computation."@en ;
+    cov:clauseNumber "sec-Transforms" .
+
+xmldsig:DigestMethodElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "DigestMethod element"@en ;
+    skos:definition "The element that names the digest algorithm by a URI. The element does not compute the digest."@en ;
+    rdfs:comment "Object, then SubKind. SHA algorithms are citations of FIPS 180-3."@en ;
+    cov:clauseNumber "sec-DigestMethod" .
+
+xmldsig:DigestValueElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    owl:disjointWith xmldsig:DigestValue ;
+    rdfs:label "DigestValue element"@en ;
+    skos:definition "The element that spells a digest value. The element is not the quality."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-DigestValue" .
+
+xmldsig:SignatureValueElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    owl:disjointWith xmldsig:SignatureValue ;
+    rdfs:label "SignatureValue element"@en ;
+    skos:definition "The element that spells a signature value. The element is not the quality and not the signing event."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-SignatureValue" .
+
+xmldsig:KeyInfoElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "KeyInfo element"@en ;
+    skos:definition "The element that carries key material used to check a signature. It does not associate that key with a person."@en ;
+    rdfs:comment "Object, then SubKind. Certificate and key encodings are citations."@en ;
+    cov:clauseNumber "sec-KeyInfo" .
+
+xmldsig:KeyValueElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "KeyValue element"@en ;
+    skos:definition "The element that carries a public key value inside key information. The arithmetic of the key is not this element."@en ;
+    rdfs:comment "Object, then SubKind. DSA, RSA, and elliptic-curve key values are citations."@en ;
+    cov:clauseNumber "sec-KeyValue" .
+
+xmldsig:ObjectElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "Object element"@en ;
+    skos:definition "The element that holds a data object, a manifest, or signature properties inside a signature."@en ;
+    rdfs:comment "Object, then SubKind. The proper element is not the data-object individual."@en ;
+    cov:clauseNumber "sec-Object" .
+
+xmldsig:ManifestElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "Manifest element"@en ;
+    skos:definition "The element that collects references which core validation does not have to check."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-Manifest" .
+
+xmldsig:SignaturePropertiesElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:SignatureSyntaxElement ;
+    rdfs:label "SignatureProperties element"@en ;
+    skos:definition "The element that collects additional claims about a signature. The separate properties recommendation is not axiomatized here."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "sec-SignatureProperties" .
+
+[ a owl:AllDisjointClasses ;
+    owl:members (
+        xmldsig:SignatureElement
+        xmldsig:SignedInfoElement
+        xmldsig:CanonicalizationMethodElement
+        xmldsig:SignatureMethodElement
+        xmldsig:ReferenceElement
+        xmldsig:TransformsElement
+        xmldsig:DigestMethodElement
+        xmldsig:DigestValueElement
+        xmldsig:SignatureValueElement
+        xmldsig:KeyInfoElement
+        xmldsig:KeyValueElement
+        xmldsig:ObjectElement
+        xmldsig:ManifestElement
+        xmldsig:SignaturePropertiesElement
+    ) ] .
+
+# ---------------------------------------------------------------------------
+# Qualities. A literal uses hasQualityValue. Not the signing event.
+# ---------------------------------------------------------------------------
+
+xmldsig:EncodedBinaryValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "encoded binary value"@en ;
+    skos:definition "A quality whose literal is a base64 encoding of octets."@en ;
+    rdfs:comment "Quality, then Kind. The literal is xmldsig:hasEncodedValue, a subproperty of gufo:hasQualityValue. The quality is not an event."@en ;
+    cov:clauseNumber "sec-CryptoBinary" .
+
+xmldsig:SignatureValue a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:EncodedBinaryValue ;
+    owl:disjointWith xmldsig:Signing , xmldsig:DigestValue ;
+    rdfs:label "signature value"@en ;
+    skos:definition "The quality that inheres in a signature and carries the signature octets. It is the result of signing, and it is not itself the signing."@en ;
+    rdfs:comment "Quality, then SubKind. A signature value is not the signing event. The element that spells it is xmldsig:SignatureValueElement."@en ;
+    cov:clauseNumber "sec-SignatureValue" .
+
+xmldsig:DigestValue a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmldsig:EncodedBinaryValue ;
+    rdfs:label "digest value"@en ;
+    skos:definition "The quality that carries the digest octets of one reference. The digest algorithm is a citation and is not this quality."@en ;
+    rdfs:comment "Quality, then SubKind. The element that spells it is xmldsig:DigestValueElement."@en ;
+    cov:clauseNumber "sec-DigestValue" .
+
+xmldsig:hasEncodedValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xmldsig:EncodedBinaryValue ;
+    rdfs:label "has encoded value"@en ;
+    skos:definition "The base64Binary literal of an encoded binary quality."@en ;
+    rdfs:comment "A subproperty of gufo:hasQualityValue. The domain is the quality, not the element and not the event. The literal is typed xsd:base64Binary. This property states no rdfs:range."@en ;
+    cov:clauseNumber "sec-CryptoBinary" .
+
+xmldsig:inheresInSignature a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain xmldsig:SignatureValue ;
+    rdfs:range xmldsig:SignatureElement ;
+    rdfs:label "inheres in signature"@en ;
+    skos:definition "Relates a signature value to the one signature element it qualifies."@en ;
+    cov:clauseNumber "sec-SignatureValue" .
+
+xmldsig:hasSignatureValue a owl:ObjectProperty ;
+    rdfs:domain xmldsig:SignatureElement ;
+    rdfs:range xmldsig:SignatureValue ;
+    rdfs:label "has signature value"@en ;
+    skos:definition "Relates a signature element to a signature value that inheres in it. The value is a quality. The relation is not the signing event."@en ;
+    cov:clauseNumber "sec-SignatureValue" .
+
+xmldsig:inheresInReference a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain xmldsig:DigestValue ;
+    rdfs:range xmldsig:ReferenceElement ;
+    rdfs:label "inheres in reference"@en ;
+    skos:definition "Relates a digest value to the one reference element it qualifies."@en ;
+    cov:clauseNumber "sec-DigestValue" .
+
+# ---------------------------------------------------------------------------
+# Events. Canonicalization is the imported event, not a local class.
+# ---------------------------------------------------------------------------
+
+xmldsig:Signing a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmldsig:CoreValidation , xmldsig:SignatureValidation ;
+    rdfs:label "signing"@en ;
+    skos:definition "An event in which signed information is canonicalized and a signature value is computed."@en ;
+    rdfs:comment "Event, then EventType. The signature value produced is a quality. This event is not that quality, not the Signature element, and not an application."@en ;
+    cov:clauseNumber "sec-CoreGeneration" ;
+    cov:clauseNumber "sec-SignatureGeneration" .
+
+xmldsig:ReferenceGeneration a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmldsig:ReferenceValidation ;
+    rdfs:label "reference generation"@en ;
+    skos:definition "An event in which a reference digest is computed after transforms."@en ;
+    rdfs:comment "Event, then EventType. The byte pipeline is not restated. The digest is a quality."@en ;
+    cov:clauseNumber "sec-ReferenceGeneration" .
+
+xmldsig:CoreValidation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "core validation"@en ;
+    skos:definition "An event in which reference validation and signature validation are applied to a signature."@en ;
+    rdfs:comment "Event, then EventType. It is not the signing and not a situation. The outcome of the event is a situation."@en ;
+    cov:clauseNumber "sec-CoreValidation" .
+
+xmldsig:ReferenceValidation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "reference validation"@en ;
+    skos:definition "An event in which a reference is dereferenced, transformed, and compared with its digest value."@en ;
+    rdfs:comment "Event, then EventType. The comparison procedure is not an OWL implementation of a digest algorithm."@en ;
+    cov:clauseNumber "sec-ReferenceValidation" .
+
+xmldsig:SignatureValidation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "signature validation"@en ;
+    skos:definition "An event in which a signature value is checked against canonicalized signed information."@en ;
+    rdfs:comment "Event, then EventType. The signature value checked is a quality. This event is not that quality. The cryptographic check is a citation, not an implementation of RSA or HMAC."@en ;
+    cov:clauseNumber "sec-SignatureValidation" .
+
+xmldsig:appliesCanonicalization a owl:ObjectProperty ;
+    rdfs:domain xmldsig:Signing ;
+    rdfs:range c14n:Canonicalization ;
+    rdfs:label "applies canonicalization"@en ;
+    skos:definition "Relates a signing to the canonicalization event it applies."@en ;
+    rdfs:comment "The range is the imported event. This ontology does not redeclare canonicalization and does not make it a subclass of a document. Canonical XML 1.0 is not in that range."@en ;
+    cov:clauseNumber "sec-CanonicalizationMethod" .
+
+xmldsig:hasReferenceGeneration a owl:ObjectProperty ;
+    rdfs:domain xmldsig:Signing ;
+    rdfs:range xmldsig:ReferenceGeneration ;
+    rdfs:label "has reference generation"@en ;
+    skos:definition "Relates a signing to a reference-generation event it includes."@en ;
+    cov:clauseNumber "sec-CoreGeneration" .
+
+xmldsig:hasOutcome a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xmldsig:CoreValidation ;
+    rdfs:range xmldsig:CoreValidationOutcome ;
+    rdfs:label "has outcome"@en ;
+    skos:definition "Relates a core validation to the one situation that records whether it accepted the signature."@en ;
+    cov:clauseNumber "sec-CoreValidation" .
+
+# ---------------------------------------------------------------------------
+# Situation, application, data object, algorithm identifier.
+# ---------------------------------------------------------------------------
+
+xmldsig:CoreValidationOutcome a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "core validation outcome"@en ;
+    skos:definition "The situation that obtains when a core validation accepts or rejects a signature."@en ;
+    rdfs:comment "Situation, then SituationType. Not an event and not a quality."@en ;
+    cov:clauseNumber "sec-CoreValidation" .
+
+xmldsig:SuccessfulCoreValidation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xmldsig:CoreValidationOutcome ;
+    owl:disjointWith xmldsig:FailedCoreValidation ;
+    rdfs:label "successful core validation"@en ;
+    skos:definition "The situation in which core validation accepts the signature."@en ;
+    rdfs:comment "Situation, then SituationType."@en ;
+    cov:clauseNumber "sec-CoreValidation" .
+
+xmldsig:FailedCoreValidation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xmldsig:CoreValidationOutcome ;
+    rdfs:label "failed core validation"@en ;
+    skos:definition "The situation in which core validation rejects the signature."@en ;
+    rdfs:comment "Situation, then SituationType."@en ;
+    cov:clauseNumber "sec-CoreValidation" .
+
+xmldsig:SignatureApplication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "signature application"@en ;
+    skos:definition "An implementation that can generate and validate signatures for the algorithms this Recommendation requires. The application is not the signing event."@en ;
+    rdfs:comment "Object, then Kind. A program is not an event. Namespace compliance is required of the application and is not an expanded-name class."@en ;
+    cov:clauseNumber "sec-Editorial" ;
+    cov:clauseNumber "sec-Definitions" .
+
+xmldsig:performs a owl:ObjectProperty ;
+    rdfs:domain xmldsig:SignatureApplication ;
+    rdfs:range xmldsig:Signing ;
+    rdfs:label "performs"@en ;
+    skos:definition "Relates an application to a signing it performs."@en ;
+    rdfs:comment "The application is the object. The signing is the event."@en ;
+    cov:clauseNumber "sec-Editorial" .
+
+xmldsig:DataObject a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "data object"@en ;
+    skos:definition "The octets a signature digests or signs. They may be XML or they may be some other octet sequence."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This owner axiom is false of it: xml1:Document has exactly one document element and exactly one document type. These octets need not be an XML document. Alignment with that document class is markup:alignsWith in ontology/alignment.ttl. This class is not a subclass of xml1:Document. There is no class named Document in this namespace."@en ;
+    cov:clauseNumber "sec-Definitions" .
+
+xmldsig:referenceUri a owl:DatatypeProperty ;
+    rdfs:domain xmldsig:ReferenceElement ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "reference URI"@en ;
+    skos:definition "The URI literal on a reference element. RFC 3986 is cited. This property is not a second URI class."@en ;
+    cov:clauseNumber "sec-URI" .
+
+xmldsig:AlgorithmIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "algorithm identifier"@en ;
+    skos:definition "A URI that names an algorithm defined by another specification. Instances do not compute SHA, HMAC, RSA, DSA, or ECDSA."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The computation is recorded as a citation. It is not an OWL implementation and not an event of this namespace."@en ;
+    cov:clauseNumber "sec-AlgID" ;
+    cov:clauseNumber "sec-Algorithms" .
+
+# ---------------------------------------------------------------------------
+# The Signature element declaration. Imported powertype. Not an element.
+# ---------------------------------------------------------------------------
+
+xmldsig:signatureElementDeclaration a owl:Class , xsdstr:ElementDeclaration , gufo:Type ;
+    gufo:categorizes infoset:ElementInformationItem ;
+    rdfs:label "Signature element declaration"@en ;
+    skos:definition "The element declaration for the Signature element. Its instances classify element information items. The declaration is not an element and not an element information item."@en ;
+    rdfs:comment "Types, then Type. Not a subclass of infoset:ElementInformationItem. That class is not redeclared. Not a subclass of xml1:Element. The structures class xsdstr:ElementDeclaration is not redeclared. A specific declaration is an instance of the powertype and a type, and the gUFO categorization shape asks for a subclass of the information item that this declaration does not assert."@en ;
+    cov:clauseNumber "sec-Schema" ;
+    cov:clauseNumber "sec-xsdSchema" .

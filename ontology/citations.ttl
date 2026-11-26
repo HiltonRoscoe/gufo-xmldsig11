@@ -1,0 +1,176 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that imports the citation vocabulary.
+# The reasoned spine and the signature module do not.
+# The three citation properties are not redeclared.
+# modeledBy is not an import.
+# This module imports neither XML, nor XSD structures, nor the canonicalization module.
+# An edition string that differs from the modeled edition is not an import.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Signature 1.1 citation records"@en ;
+    rdfs:comment """
+        Citation records for publications named by XML Signature Syntax and
+        Processing Version 1.1, 11 April 2013, and for the other family members.
+        XML Signature 2.0 is a Candidate Recommendation of 24 January 2012.
+        This module asserts no class and no axiom from that draft.
+        Algorithms are citations of other specifications. They are not implemented here.
+    """@en .
+
+# Editions that match, and that the spine imports.
+xmldsig:citedXml10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    rdfs:comment "The normative reference is Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008. gUFO-XML models that edition. The signature element narrows xml1:Element. This record is not a second element class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#>
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    rdfs:label "gUFO-XML"@en ;
+    rdfs:comment "The ontology document that models XML 1.0 Fifth Edition, 26 November 2008."@en .
+
+xmldsig:citedC14n11 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Canonical XML Version 1.1, 2 May 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
+    rdfs:label "Canonical XML 1.1"@en ;
+    rdfs:comment "Section 6.5.2 requires Canonical XML 1.1 of 2 May 2008. The event is c14n:InclusiveCanonicalization. Canonicalization is an event. It is not redeclared here and it is not a subclass of a document."@en .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#canonicalization>
+    cit:modeledEdition "Canonical XML Version 1.1, 2 May 2008" ;
+    rdfs:label "gUFO canonicalization module"@en ;
+    rdfs:comment "The ontology document that models Canonical XML 1.1, 2 May 2008, as an event. Exclusive XML Canonicalization is a class in the same document. cit:modeledEdition is functional, so the exclusive edition is not a second value on this IRI."@en .
+
+# Same ontology document, recorded without a second modeledEdition.
+xmldsig:citedExclusiveC14n a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Exclusive XML Canonicalization Version 1.0, 18 July 2002" ;
+    rdfs:label "Exclusive XML Canonicalization 1.0"@en ;
+    rdfs:comment "Section 6.5.3 requires Exclusive XML Canonicalization 1.0 of 18 July 2002. The event is c14n:ExclusiveCanonicalization in the imported canonicalization module. This record has no modeledBy: that module's one modeled edition is Canonical XML 1.1, 2 May 2008. The exclusive method is not redeclared and is not a document."@en .
+
+# Cited, not the inclusive event, and not imported.
+xmldsig:citedC14n10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Canonical XML Version 1.0, 15 March 2001" ;
+    rdfs:label "Canonical XML 1.0"@en ;
+    rdfs:comment "Section 6.5.1 requires Canonical XML 1.0 of 15 March 2001. gufo-c14n11-20 does not model that date. The identifier is xmldsig:AlgorithmIdentifier. It is not c14n:InclusiveCanonicalization and not a document subclass."@en .
+
+# Cited edition differs. modeledBy names the ontology IRI. The spine imports the components module, not this IRI.
+xmldsig:citedXsdStructures a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:label "XML Schema Part 1 Second Edition"@en ;
+    rdfs:comment "The Recommendation cites XML Schema Part 1: Structures Second Edition, 28 October 2004. gUFO-XSD Structures models the 5 April 2012 edition. The binding imports the components module so an element declaration stays the powertype defined there. This record's modeledBy IRI is the structures spine, which no module in this ontology imports. The classes are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#>
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" ;
+    rdfs:label "gUFO-XSD Structures"@en ;
+    rdfs:comment "The ontology document that models XSD 1.1 Part 1: Structures, 5 April 2012. Not directly imported. The imported module is https://hiltonroscoe.com/ns/gufo/xsdstr#components."@en .
+
+xmldsig:citedXsdDatatypes a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:label "XML Schema Part 2 Second Edition"@en ;
+    rdfs:comment "The Recommendation cites XML Schema Part 2: Datatypes Second Edition, 28 October 2004. gUFO-XSD Datatypes models the 5 April 2012 edition. This ontology does not import that IRI. base64Binary stays a literal on xmldsig:hasEncodedValue. No datatype class is redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#>
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" ;
+    rdfs:label "gUFO-XSD Datatypes"@en ;
+    rdfs:comment "The ontology document that models XSD 1.1 Part 2: Datatypes, 5 April 2012. Not imported by this ontology."@en .
+
+# Edition matches. No expanded-name class is declared, so the ontology is not imported.
+xmldsig:citedNamespaces a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML 1.0 Third Edition"@en ;
+    rdfs:comment "Compliance with Namespaces in XML 1.0 (Third Edition), 8 December 2009, is required of an implementation. This ontology does not declare an expanded-name class, so it does not import https://hiltonroscoe.com/ns/gufo/xmlns#."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#>
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    rdfs:label "gUFO-XMLNS"@en ;
+    rdfs:comment "The ontology document that models Namespaces in XML 1.0 Third Edition, 8 December 2009. Cited, not imported."@en .
+
+# Family members and algorithms. Recorded. No classes taken from them.
+xmldsig:citedCore2 a markup:ReferencedPublication ;
+    cit:citedEdition "XML Signature Syntax and Processing Version 2.0, Candidate Recommendation 24 January 2012" ;
+    rdfs:label "XML Signature 2.0"@en ;
+    rdfs:comment "XML Signature Syntax and Processing Version 2.0 is a Candidate Recommendation of 24 January 2012. Recorded. This ontology asserts no class and no axiom from that draft."@en .
+
+xmldsig:citedCore11Cr a markup:ReferencedPublication ;
+    cit:citedEdition "XML Signature Syntax and Processing Version 1.1, Candidate Recommendation 3 March 2011" ;
+    rdfs:label "XML Signature 1.1 Candidate Recommendation"@en ;
+    rdfs:comment "The 3 March 2011 Candidate Recommendation is an earlier draft of this specification. The modeled document is the 11 April 2013 Recommendation. The draft is not a second signature class."@en .
+
+xmldsig:citedCore10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML-Signature Syntax and Processing (Second Edition), 10 June 2008" ;
+    rdfs:label "XML Signature Second Edition"@en ;
+    rdfs:comment "The Second Edition of 10 June 2008 is the informative predecessor. It is not the 11 April 2013 document and not a second signature class."@en .
+
+xmldsig:citedFilter2 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML-Signature XPath Filter 2.0, 8 November 2002" ;
+    rdfs:label "XML-Signature XPath Filter 2.0"@en ;
+    rdfs:comment "The Filter 2.0 Recommendation of 8 November 2002 is a normative transform algorithm. It is cited. The transform list is xmldsig:TransformsElement. The filter is not an OWL expression evaluator."@en .
+
+xmldsig:citedProperties a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Signature Properties, 11 April 2013" ;
+    rdfs:label "XML Signature Properties"@en ;
+    rdfs:comment "The properties Recommendation of 11 April 2013 is a family member. Signature properties in this ontology are the element xmldsig:SignaturePropertiesElement. The properties recommendation is not axiomatized."@en .
+
+xmldsig:citedStreamingXPath a markup:ReferencedPublication ;
+    cit:citedEdition "XML Signature Streaming Profile of XPath 1.0, Candidate Recommendation 24 January 2012" ;
+    rdfs:label "XML Signature streaming XPath profile"@en ;
+    rdfs:comment "The streaming profile is a Candidate Recommendation of 24 January 2012. Recorded. This ontology asserts no class from that draft."@en .
+
+xmldsig:citedXPath10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Path Language (XPath) 1.0, 16 November 1999" ;
+    rdfs:label "XPath 1.0"@en ;
+    rdfs:comment "XPath 1.0 of 16 November 1999 is the transform and same-document reference language. This ontology does not import an XPath ontology and does not implement an expression."@en .
+
+xmldsig:citedXslt10 a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, 16 November 1999" ;
+    rdfs:label "XSLT 1.0"@en ;
+    rdfs:comment "XSLT 1.0 of 16 November 1999 is the stylesheet transform. This ontology does not import an XSLT ontology and does not implement a stylesheet."@en .
+
+xmldsig:citedHmac a markup:ReferencedPublication ;
+    cit:citedEdition "HMAC: Keyed-Hashing for Message Authentication, RFC 2104, February 1997" ;
+    rdfs:label "HMAC, RFC 2104"@en ;
+    rdfs:comment "HMAC is RFC 2104. The truncation rule is a check named by the signature method. This ontology does not implement HMAC."@en .
+
+xmldsig:citedPkcs1 a markup:ReferencedPublication ;
+    cit:citedEdition "PKCS #1: RSA Cryptography Specifications Version 2.1, RFC 3447, February 2003" ;
+    rdfs:label "PKCS #1, RFC 3447"@en ;
+    rdfs:comment "RSA is RFC 3447. The signature value is a quality. This ontology does not implement RSA."@en .
+
+xmldsig:citedFips180 a markup:ReferencedPublication ;
+    cit:citedEdition "FIPS PUB 180-3, Secure Hash Standard, October 2008" ;
+    rdfs:label "FIPS 180-3"@en ;
+    rdfs:comment "SHA-1 and SHA-256 are FIPS 180-3. SHA-256 is required and SHA-1 is required for compatibility. The digest is the quality xmldsig:DigestValue. The hash is not implemented in OWL."@en .
+
+xmldsig:citedFips186 a markup:ReferencedPublication ;
+    cit:citedEdition "FIPS PUB 186-3, Digital Signature Standard, June 2009" ;
+    rdfs:label "FIPS 186-3"@en ;
+    rdfs:comment "DSA and ECDSA are FIPS 186-3. They are citations. This ontology does not implement either algorithm."@en .
+
+xmldsig:citedRfc3986 a markup:ReferencedPublication ;
+    cit:citedEdition "Uniform Resource Identifier (URI): Generic Syntax, RFC 3986, January 2005" ;
+    rdfs:label "RFC 3986"@en ;
+    rdfs:comment "URI reference resolution is RFC 3986. The URI on a reference is the literal xmldsig:referenceUri. This ontology does not implement resolution."@en .
+
+xmldsig:citedRfc6931 a markup:ReferencedPublication ;
+    cit:citedEdition "Additional XML Security Uniform Resource Identifiers (URIs), RFC 6931, April 2013" ;
+    rdfs:label "RFC 6931"@en ;
+    rdfs:comment "Implementations must be interoperable with the algorithms RFC 6931 identifies. Each identifier is an xmldsig:AlgorithmIdentifier. The computation is not an OWL class."@en .
+
+xmldsig:citedXmlEnc a markup:Recommendation , markup:ReferencedPublication ;
+    cit:citedEdition "XML Encryption Syntax and Processing Version 1.1, 11 April 2013" ;
+    rdfs:label "XML Encryption 1.1"@en ;
+    rdfs:comment "EncryptedKey and DerivedKey are defined by XML Encryption 1.1 of 11 April 2013. They are citations. This ontology does not implement encryption."@en .
+
+xmldsig:citedRfc5280 a markup:ReferencedPublication ;
+    cit:citedEdition "Internet X.509 Public Key Infrastructure Certificate and CRL Profile, RFC 5280, May 2008" ;
+    rdfs:label "RFC 5280"@en ;
+    rdfs:comment "X.509 certificates are RFC 5280. They are carried by xmldsig:KeyInfoElement. Certificate path building is not a class in this ontology."@en .

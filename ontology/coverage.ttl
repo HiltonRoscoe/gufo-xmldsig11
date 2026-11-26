@@ -1,0 +1,634 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#coverage> a owl:Ontology ;
+    dc:title "XML Signature 1.1 clause coverage"@en ;
+    rdfs:comment "One entry per manifest leaf. Encoded entries name a class in ontology/signature.ttl. Recorded entries say which citation or imported event covers the section. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmldsig:Coverage-001-title a cov:ClauseCoverage ;
+    cov:clauseNumber "title" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:XmlSignatureRecommendation ;
+    rdfs:label "title coverage" .
+
+xmldsig:Coverage-002-w3c-recommendation-11-april-2013 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:XmlSignatureRecommendation ;
+    rdfs:label "w3c-recommendation-11-april-2013 coverage" .
+
+xmldsig:Coverage-003-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:XmlSignatureLanguage ;
+    rdfs:label "abstract coverage" .
+
+xmldsig:Coverage-004-sotd a cov:ClauseCoverage ;
+    cov:clauseNumber "sotd" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status section names the Recommendation track and the patent policy. The publication is xmldsig:XmlSignatureRecommendation. The status section adds no signature class." ;
+    rdfs:label "sotd coverage" .
+
+xmldsig:Coverage-005-toc a cov:ClauseCoverage ;
+    cov:clauseNumber "toc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table of contents is navigation. It states no signature class." ;
+    rdfs:label "toc coverage" .
+
+xmldsig:Coverage-006-sec-Introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:XmlSignatureRecommendation ;
+    rdfs:label "sec-Introduction coverage" .
+
+xmldsig:Coverage-007-sec-Editorial a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Editorial" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureApplication ;
+    rdfs:label "sec-Editorial coverage" .
+
+xmldsig:Coverage-008-sec-Design a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Design" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The design philosophy explains detached, enveloped, and enveloping signatures. The element is xmldsig:SignatureElement and the octets are xmldsig:DataObject. The philosophy adds no further class." ;
+    rdfs:label "sec-Design coverage" .
+
+xmldsig:Coverage-009-sec-Versions a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Versions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureNamespace ;
+    rdfs:label "sec-Versions coverage" .
+
+xmldsig:Coverage-010-sec-Acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The acknowledgements name contributors. They state no signature class." ;
+    rdfs:label "sec-Acknowledgements coverage" .
+
+xmldsig:Coverage-011-sec-Overview a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Overview" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The overview introduces the examples that follow. The element those examples illustrate is xmldsig:SignatureElement." ;
+    rdfs:label "sec-Overview coverage" .
+
+xmldsig:Coverage-012-sec-o-Simple a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-o-Simple" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The simple example shows one Signature element and says a set of algorithms must be implemented. The element is xmldsig:SignatureElement. Each algorithm is an xmldsig:AlgorithmIdentifier citing another specification. The example is not a second signature class, and the algorithm is not an OWL implementation of RSA or HMAC." ;
+    rdfs:label "sec-o-Simple coverage" .
+
+xmldsig:Coverage-013-sec-o-Reference a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-o-Reference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The note on Reference illustrates a reference inside the example. The element is xmldsig:ReferenceElement. The note adds no further class." ;
+    rdfs:label "sec-o-Reference coverage" .
+
+xmldsig:Coverage-014-sec-o-SignatureProperty a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-o-SignatureProperty" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The extended example illustrates an Object and a SignatureProperty. The object element is xmldsig:ObjectElement and the properties element is xmldsig:SignaturePropertiesElement. The example adds no further class." ;
+    rdfs:label "sec-o-SignatureProperty coverage" .
+
+xmldsig:Coverage-015-sec-o-Manifest a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-o-Manifest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The extended example illustrates an Object and a Manifest. Those elements are xmldsig:ObjectElement and xmldsig:ManifestElement. The example adds no further class." ;
+    rdfs:label "sec-o-Manifest coverage" .
+
+xmldsig:Coverage-016-sec-Processing a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Processing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The processing overview names generation and validation. Generation is the event xmldsig:Signing. Validation is the event xmldsig:CoreValidation. The overview adds no further class." ;
+    rdfs:label "sec-Processing coverage" .
+
+xmldsig:Coverage-017-sec-CoreGeneration a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CoreGeneration" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:Signing ;
+    rdfs:label "sec-CoreGeneration coverage" .
+
+xmldsig:Coverage-018-sec-ReferenceGeneration a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ReferenceGeneration" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ReferenceGeneration ;
+    rdfs:label "sec-ReferenceGeneration coverage" .
+
+xmldsig:Coverage-019-sec-SignatureGeneration a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureGeneration" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:Signing ;
+    rdfs:label "sec-SignatureGeneration coverage" .
+
+xmldsig:Coverage-020-sec-CoreValidation a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CoreValidation" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:CoreValidation ;
+    rdfs:label "sec-CoreValidation coverage" .
+
+xmldsig:Coverage-021-sec-ReferenceValidation a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ReferenceValidation" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ReferenceValidation ;
+    rdfs:label "sec-ReferenceValidation coverage" .
+
+xmldsig:Coverage-022-sec-SignatureValidation a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureValidation" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureValidation ;
+    rdfs:label "sec-SignatureValidation coverage" .
+
+xmldsig:Coverage-023-sec-CoreSyntax a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CoreSyntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureSyntaxElement ;
+    rdfs:label "sec-CoreSyntax coverage" .
+
+xmldsig:Coverage-024-sec-CryptoBinary a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CryptoBinary" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:EncodedBinaryValue ;
+    rdfs:label "sec-CryptoBinary coverage" .
+
+xmldsig:Coverage-025-sec-Signature a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Signature" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureElement ;
+    rdfs:label "sec-Signature coverage" .
+
+xmldsig:Coverage-026-sec-SignatureValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureValue" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureValue ;
+    rdfs:label "sec-SignatureValue coverage" .
+
+xmldsig:Coverage-027-sec-SignedInfo a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignedInfo" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignedInfoElement ;
+    rdfs:label "sec-SignedInfo coverage" .
+
+xmldsig:Coverage-028-sec-CanonicalizationMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-CanonicalizationMethod" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:CanonicalizationMethodElement ;
+    rdfs:label "sec-CanonicalizationMethod coverage" .
+
+xmldsig:Coverage-029-sec-SignatureMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureMethod" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignatureMethodElement ;
+    rdfs:label "sec-SignatureMethod coverage" .
+
+xmldsig:Coverage-030-sec-Reference a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Reference" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ReferenceElement ;
+    rdfs:label "sec-Reference coverage" .
+
+xmldsig:Coverage-031-sec-URI a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-URI" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ReferenceElement ;
+    rdfs:label "sec-URI coverage" .
+
+xmldsig:Coverage-032-sec-ReferenceProcessingModel a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ReferenceProcessingModel" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The reference processing model is a byte and node-set pipeline. The element is xmldsig:ReferenceElement and the generation event is xmldsig:ReferenceGeneration. The pipeline steps are not additional classes, and the digest remains the quality xmldsig:DigestValue." ;
+    rdfs:label "sec-ReferenceProcessingModel coverage" .
+
+xmldsig:Coverage-033-sec-Same-Document a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Same-Document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Same-document URI resolution follows RFC 3986 and XPointer and yields a node-set for Canonical XML. The URI is the literal xmldsig:referenceUri on xmldsig:ReferenceElement. The resolution steps are not a second URI class." ;
+    rdfs:label "sec-Same-Document coverage" .
+
+xmldsig:Coverage-034-sec-Transforms a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Transforms" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:TransformsElement ;
+    rdfs:label "sec-Transforms coverage" .
+
+xmldsig:Coverage-035-sec-DigestMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DigestMethod" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:DigestMethodElement ;
+    rdfs:label "sec-DigestMethod coverage" .
+
+xmldsig:Coverage-036-sec-DigestValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DigestValue" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:DigestValue ;
+    rdfs:label "sec-DigestValue coverage" .
+
+xmldsig:Coverage-037-sec-KeyInfo a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-KeyInfo" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:KeyInfoElement ;
+    rdfs:label "sec-KeyInfo coverage" .
+
+xmldsig:Coverage-038-sec-KeyName a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-KeyName" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "KeyName is a string carried inside xmldsig:KeyInfoElement. The name does not associate a key with a person and is not a second key class." ;
+    rdfs:label "sec-KeyName coverage" .
+
+xmldsig:Coverage-039-sec-KeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-KeyValue" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:KeyValueElement ;
+    rdfs:label "sec-KeyValue coverage" .
+
+xmldsig:Coverage-040-sec-DSAKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DSAKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "DSAKeyValue spells a DSA public key as defined by FIPS 186-3. The carrying element is xmldsig:KeyValueElement. DSA is cited and is not an OWL implementation." ;
+    rdfs:label "sec-DSAKeyValue coverage" .
+
+xmldsig:Coverage-041-sec-RSAKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RSAKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RSAKeyValue spells an RSA public key as defined by RFC 3447. The carrying element is xmldsig:KeyValueElement. RSA is cited and is not an OWL implementation. The signature value remains the quality xmldsig:SignatureValue." ;
+    rdfs:label "sec-RSAKeyValue coverage" .
+
+xmldsig:Coverage-042-sec-ECKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ECKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ECKeyValue requires the named curve identified by OID 1.2.840.10045.3.1.7 and uncompressed point conversion. Those conversions are cited from the elliptic-curve specifications. The carrying element is xmldsig:KeyValueElement. ECDSA is not implemented in OWL." ;
+    rdfs:label "sec-ECKeyValue coverage" .
+
+xmldsig:Coverage-043-sec-ECParameters a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ECParameters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Explicit curve parameters are an optional encoding inside ECKeyValue. The carrying element is xmldsig:KeyValueElement. The parameter arithmetic is not an OWL class." ;
+    rdfs:label "sec-ECParameters coverage" .
+
+xmldsig:Coverage-044-sec-RFC4050Compat a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RFC4050Compat" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 4050 compatibility is a citation of that key encoding. The carrying element is xmldsig:KeyValueElement. The encoding is not a second key class." ;
+    rdfs:label "sec-RFC4050Compat coverage" .
+
+xmldsig:Coverage-045-sec-RetrievalMethod a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-RetrievalMethod" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RetrievalMethod names a way to fetch key information. The carrying element is xmldsig:KeyInfoElement. The fetch procedure is not a class." ;
+    rdfs:label "sec-RetrievalMethod coverage" .
+
+xmldsig:Coverage-046-sec-X509Data a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-X509Data" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "X509Data groups certificates as profiled by RFC 5280. The carrying element is xmldsig:KeyInfoElement. Certificate path building is not a class in this ontology." ;
+    rdfs:label "sec-X509Data coverage" .
+
+xmldsig:Coverage-047-dname-encrules a cov:ClauseCoverage ;
+    cov:clauseNumber "dname-encrules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Distinguished-name encoding follows the rules cited for X.509 names. The carrying element is xmldsig:KeyInfoElement. The encoding rules are not a class." ;
+    rdfs:label "dname-encrules coverage" .
+
+xmldsig:Coverage-048-sec-PGPData a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-PGPData" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "PGPData carries OpenPGP key material cited from the OpenPGP specification. The carrying element is xmldsig:KeyInfoElement. OpenPGP is not implemented here." ;
+    rdfs:label "sec-PGPData coverage" .
+
+xmldsig:Coverage-049-sec-SPKIData a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SPKIData" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SPKIData carries an SPKI key cited from that specification. The carrying element is xmldsig:KeyInfoElement. SPKI is not implemented here." ;
+    rdfs:label "sec-SPKIData coverage" .
+
+xmldsig:Coverage-050-sec-MgmtData a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MgmtData" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "MgmtData is the legacy key-management element. The carrying element is xmldsig:KeyInfoElement. The element adds no cryptographic class." ;
+    rdfs:label "sec-MgmtData coverage" .
+
+xmldsig:Coverage-051-sec-keyconvenance a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-keyconvenance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "EncryptedKey and DerivedKey are defined by XML Encryption 1.1 of 11 April 2013. They are citations. The carrying element is xmldsig:KeyInfoElement. Encryption is not implemented here." ;
+    rdfs:label "sec-keyconvenance coverage" .
+
+xmldsig:Coverage-052-sec-DEREncodedKeyValue a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DEREncodedKeyValue" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "DEREncodedKeyValue carries a DER-encoded public key. The carrying element is xmldsig:KeyInfoElement. ASN.1 encoding is not an OWL class." ;
+    rdfs:label "sec-DEREncodedKeyValue coverage" .
+
+xmldsig:Coverage-053-sec-KeyInfoReference a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-KeyInfoReference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "KeyInfoReference must dereference to a KeyInfo element. The carrying element is xmldsig:KeyInfoElement. The dereference procedure is not a second key class." ;
+    rdfs:label "sec-KeyInfoReference coverage" .
+
+xmldsig:Coverage-054-sec-Object a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Object" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ObjectElement ;
+    rdfs:label "sec-Object coverage" .
+
+xmldsig:Coverage-055-sec-AdditionalSyntax a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-AdditionalSyntax" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The additional-syntax overview introduces manifests, properties, processing instructions, and comments. The elements are xmldsig:ManifestElement and xmldsig:SignaturePropertiesElement." ;
+    rdfs:label "sec-AdditionalSyntax coverage" .
+
+xmldsig:Coverage-056-sec-Manifest a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Manifest" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:ManifestElement ;
+    rdfs:label "sec-Manifest coverage" .
+
+xmldsig:Coverage-057-sec-SignatureProperties a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureProperties" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:SignaturePropertiesElement ;
+    rdfs:label "sec-SignatureProperties coverage" .
+
+xmldsig:Coverage-058-sec-PI a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-PI" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Processing instructions inside signature elements are character-level syntax. They are not a class beside xmldsig:SignatureSyntaxElement." ;
+    rdfs:label "sec-PI coverage" .
+
+xmldsig:Coverage-059-sec-comments a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-comments" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Comments inside signature elements are character-level syntax. They are not a class beside xmldsig:SignatureSyntaxElement." ;
+    rdfs:label "sec-comments coverage" .
+
+xmldsig:Coverage-060-sec-Algorithms a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Algorithms" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:AlgorithmIdentifier ;
+    rdfs:label "sec-Algorithms coverage" .
+
+xmldsig:Coverage-061-sec-AlgID a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-AlgID" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:AlgorithmIdentifier ;
+    rdfs:label "sec-AlgID coverage" .
+
+xmldsig:Coverage-062-sec-MessageDigests a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MessageDigests" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-256 is required and SHA-1 is required only for compatibility, both as specified by FIPS 180-3. The digest octets are the quality xmldsig:DigestValue. This ontology does not implement SHA-256 or SHA-1." ;
+    rdfs:label "sec-MessageDigests coverage" .
+
+xmldsig:Coverage-063-sec-SHA-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-1 is the FIPS 180-3 digest required only for compatibility. The digest is xmldsig:DigestValue. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA-1 coverage" .
+
+xmldsig:Coverage-064-sec-SHA-224 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA-224" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-224 is the FIPS 180-3 digest named as an identifier. The digest is xmldsig:DigestValue. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA-224 coverage" .
+
+xmldsig:Coverage-065-sec-SHA-256 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA-256" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-256 is the FIPS 180-3 digest this Recommendation requires. The digest is xmldsig:DigestValue. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA-256 coverage" .
+
+xmldsig:Coverage-066-sec-SHA-384 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA-384" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-384 is the FIPS 180-3 digest named as an identifier. The digest is xmldsig:DigestValue. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA-384 coverage" .
+
+xmldsig:Coverage-067-sec-SHA-512 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SHA-512" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "SHA-512 is the FIPS 180-3 digest named as an identifier. The digest is xmldsig:DigestValue. The hash is not implemented in OWL." ;
+    rdfs:label "sec-SHA-512 coverage" .
+
+xmldsig:Coverage-068-sec-MACs a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-MACs" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Message authentication codes are named by xmldsig:SignatureMethodElement. HMAC, the code this section introduces, is RFC 2104 and is not implemented in OWL." ;
+    rdfs:label "sec-MACs coverage" .
+
+xmldsig:Coverage-069-sec-HMAC a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-HMAC" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HMAC is RFC 2104. A truncation shorter than half the hash output, and shorter than 80 bits, invalidates a signature. That check is not an OWL hash. The signature value is the quality xmldsig:SignatureValue and the signing is the event xmldsig:Signing." ;
+    rdfs:label "sec-HMAC coverage" .
+
+xmldsig:Coverage-070-sec-SignatureAlg a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-SignatureAlg" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Signature algorithms are URIs on xmldsig:SignatureMethodElement. DSA, RSA, and ECDSA are citations of FIPS 186-3 and RFC 3447. None is implemented in OWL." ;
+    rdfs:label "sec-SignatureAlg coverage" .
+
+xmldsig:Coverage-071-sec-DSA a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DSA" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "DSA is FIPS 186-3. The identifier sits on xmldsig:SignatureMethodElement. The algorithm is not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "sec-DSA coverage" .
+
+xmldsig:Coverage-072-security-considerations-regarding-dsa-key-sizes a cov:ClauseCoverage ;
+    cov:clauseNumber "security-considerations-regarding-dsa-key-sizes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The DSA key-size note cites the key-length guidance used with FIPS 186-3. DSA is not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "security-considerations-regarding-dsa-key-sizes coverage" .
+
+xmldsig:Coverage-073-sec-PKCS1 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-PKCS1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RSA with PKCS#1 v1.5 is RFC 3447. The identifier sits on xmldsig:SignatureMethodElement. RSA is not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "sec-PKCS1 coverage" .
+
+xmldsig:Coverage-074-security-considerations-regarding-rsa-key-sizes a cov:ClauseCoverage ;
+    cov:clauseNumber "security-considerations-regarding-rsa-key-sizes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The RSA key-size note cites NIST SP 800-57. RSA is RFC 3447 and is not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "security-considerations-regarding-rsa-key-sizes coverage" .
+
+xmldsig:Coverage-075-sec-ECDSA a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ECDSA" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ECDSA is FIPS 186-3. The identifier sits on xmldsig:SignatureMethodElement. ECDSA is not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "sec-ECDSA coverage" .
+
+xmldsig:Coverage-076-sec-c14nAlg a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-c14nAlg" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The canonicalization algorithms are the three methods in the following subsections. Canonical XML 1.1 and Exclusive XML Canonicalization are the imported events c14n:InclusiveCanonicalization and c14n:ExclusiveCanonicalization. Canonical XML 1.0 is a citation. None is a subclass of a document." ;
+    rdfs:label "sec-c14nAlg coverage" .
+
+xmldsig:Coverage-077-sec-Canonical a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Canonical" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonical XML 1.0 of 15 March 2001 is required by its identifier. gufo-c14n11-20 models Canonical XML 1.1 of 2 May 2008 as c14n:InclusiveCanonicalization and does not model 15 March 2001. The 1.0 method is an xmldsig:AlgorithmIdentifier. It is not that inclusive event and not a document class." ;
+    rdfs:label "sec-Canonical coverage" .
+
+xmldsig:Coverage-078-sec-Canonical11 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Canonical11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonical XML 1.1 of 2 May 2008 is required by its identifier. The event is c14n:InclusiveCanonicalization in the imported module. This ontology does not restate the octet procedure and does not declare a second canonicalization class. Canonicalization is an event, not a subclass of a document." ;
+    rdfs:label "sec-Canonical11 coverage" .
+
+xmldsig:Coverage-079-sec-ExcC14N10 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-ExcC14N10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Exclusive XML Canonicalization 1.0 of 18 July 2002 is required by its identifier. The event is c14n:ExclusiveCanonicalization in the imported module. This ontology does not restate the octet procedure and does not declare a second canonicalization class." ;
+    rdfs:label "sec-ExcC14N10 coverage" .
+
+xmldsig:Coverage-080-sec-TransformAlg a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-TransformAlg" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Transform algorithms are URIs listed by xmldsig:TransformsElement. Each algorithm is a citation. The list element is not the transform computation." ;
+    rdfs:label "sec-TransformAlg coverage" .
+
+xmldsig:Coverage-081-sec-Canonicalization a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The canonicalization transform applies one of the canonicalization methods to a node-set. The 2 May 2008 method is the event c14n:InclusiveCanonicalization. The transform steps are not restated and the event is not a document." ;
+    rdfs:label "sec-Canonicalization coverage" .
+
+xmldsig:Coverage-082-sec-Base-64 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Base-64" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Base64 transform is the encoding named by RFC 2045. The encoded octets are the quality xmldsig:EncodedBinaryValue. The transform steps are not a second encoding class." ;
+    rdfs:label "sec-Base-64 coverage" .
+
+xmldsig:Coverage-083-sec-XPath a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-XPath" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath filtering cites XPath 1.0 of 16 November 1999 and the XML-Signature XPath Filter 2.0 Recommendation of 8 November 2002. The transform list is xmldsig:TransformsElement. This ontology does not implement an XPath expression evaluator." ;
+    rdfs:label "sec-XPath coverage" .
+
+xmldsig:Coverage-084-sec-EnvelopedSignature a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-EnvelopedSignature" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The enveloped-signature transform removes the Signature element in the same way as a stated XPath expression. The transform list is xmldsig:TransformsElement and the element removed is xmldsig:SignatureElement. The tree edit is not a class." ;
+    rdfs:label "sec-EnvelopedSignature coverage" .
+
+xmldsig:Coverage-085-sec-XSLT a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-XSLT" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XSLT transform cites XSLT 1.0 of 16 November 1999. The transform list is xmldsig:TransformsElement. This ontology does not implement a stylesheet." ;
+    rdfs:label "sec-XSLT coverage" .
+
+xmldsig:Coverage-086-sec-XML-Canonicalization a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-XML-Canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The canonicalization considerations introduce the syntax constraints that follow. The canonicalization event is the imported c14n:Canonicalization. This section adds no document subclass." ;
+    rdfs:label "sec-XML-Canonicalization coverage" .
+
+xmldsig:Coverage-087-sec-XML-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-XML-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML 1.0 syntax constraints on what is signed are character-level constraints of the Fifth Edition. The signature element is already xmldsig:SignatureSyntaxElement, a subclass of xml1:Element. The constraints are not a second element class." ;
+    rdfs:label "sec-XML-1 coverage" .
+
+xmldsig:Coverage-088-sec-DOM-SAX a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-DOM-SAX" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A DOM or SAX verifier must be given an XML canonicalization so it can re-serialize the signed octets. The 2 May 2008 method is the event c14n:InclusiveCanonicalization. The DOM and SAX steps are not classes." ;
+    rdfs:label "sec-DOM-SAX coverage" .
+
+xmldsig:Coverage-089-sec-NamespaceContext a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-NamespaceContext" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Namespace context for a portable signature is a constraint on the signed node-set. The namespace recommendation is cited and not imported, because this ontology declares no expanded-name class. The signature element remains xmldsig:SignatureElement." ;
+    rdfs:label "sec-NamespaceContext coverage" .
+
+xmldsig:Coverage-090-sec-Security a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Security" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The security overview introduces the considerations that follow. It does not add a class beside xmldsig:Signing and xmldsig:SignatureValue." ;
+    rdfs:label "sec-Security coverage" .
+
+xmldsig:Coverage-091-sec-Security-Transforms a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Security-Transforms" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The transform security overview introduces the three notes that follow. The transform list is xmldsig:TransformsElement. The notes add no cryptographic class." ;
+    rdfs:label "sec-Security-Transforms coverage" .
+
+xmldsig:Coverage-092-sec-Secure a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Secure" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Only what is signed is secure is guidance about which octets xmldsig:Signing covers. The guidance is not a second signing class." ;
+    rdfs:label "sec-Secure coverage" .
+
+xmldsig:Coverage-093-sec-Seen a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Seen" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Only what is seen should be signed is guidance about the octets a signer intends. The signing remains the event xmldsig:Signing. The guidance is not a class." ;
+    rdfs:label "sec-Seen coverage" .
+
+xmldsig:Coverage-094-sec-See a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-See" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Documents that signature applications operate on must be in Unicode NFC, as defined by the normalization cited there. The application is xmldsig:SignatureApplication and the signing is xmldsig:Signing. Normalization is not a class." ;
+    rdfs:label "sec-See coverage" .
+
+xmldsig:Coverage-095-sec-Check a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Check" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Checking the security model is guidance for an application that performs xmldsig:Signing. The guidance is not a second application class." ;
+    rdfs:label "sec-Check coverage" .
+
+xmldsig:Coverage-096-sec-KeyLength a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-KeyLength" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Key lengths, algorithms, and certificates are chosen from the cited specifications, including FIPS 186-3 and RFC 5280. They are not implemented in OWL. The signature value is the quality xmldsig:SignatureValue." ;
+    rdfs:label "sec-KeyLength coverage" .
+
+xmldsig:Coverage-097-sec-Errors a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Errors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Error messages are application behavior of xmldsig:SignatureApplication. A failed check is the situation xmldsig:FailedCoreValidation. The message text is not a class." ;
+    rdfs:label "sec-Errors coverage" .
+
+xmldsig:Coverage-098-sec-Schema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Schema" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:signatureElementDeclaration ;
+    rdfs:label "sec-Schema coverage" .
+
+xmldsig:Coverage-099-sec-xsdSchema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-xsdSchema" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:signatureElementDeclaration ;
+    rdfs:label "sec-xsdSchema coverage" .
+
+xmldsig:Coverage-100-sec-rngSchema a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-rngSchema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The RELAX NG schema is an alternative spelling of the same signature element. The element declaration this ontology uses is xmldsig:signatureElementDeclaration, the XSD powertype. RELAX NG is not a second declaration class." ;
+    rdfs:label "sec-rngSchema coverage" .
+
+xmldsig:Coverage-101-sec-Definitions a cov:ClauseCoverage ;
+    cov:clauseNumber "sec-Definitions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmldsig:DataObject ;
+    rdfs:label "sec-Definitions coverage" .
+
+xmldsig:Coverage-102-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The references annex points at the normative and informative lists. Each cited publication is recorded in ontology/citations.ttl. The annex adds no signature class." ;
+    rdfs:label "references coverage" .
+
+xmldsig:Coverage-103-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative references name the editions recorded in ontology/citations.ttl. XML 1.0 Fifth Edition is imported. Canonical XML 1.1 is the imported event. XSD 1.0 structures is cited against the 5 April 2012 ontology. Algorithms stay citations." ;
+    rdfs:label "normative-references coverage" .
+
+xmldsig:Coverage-104-informative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "informative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative references include the Second Edition of 10 June 2008. That edition is recorded in ontology/citations.ttl and is not a second signature class." ;
+    rdfs:label "informative-references coverage" .
+

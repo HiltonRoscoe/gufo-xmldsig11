@@ -1,0 +1,66 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmldsig#signature> ;
+    rdfs:label "XML Signature 1.1 examples"@en ;
+    rdfs:comment "One signature element, one signature value that is not the signing, one signing that applies the imported inclusive canonicalization event, and one successful validation outcome."@en .
+
+xmldsig:exampleSignature a xmldsig:SignatureElement ;
+    rdfs:label "example Signature element"@en ;
+    xmldsig:hasSignatureValue xmldsig:exampleValue .
+
+xmldsig:exampleValue a xmldsig:SignatureValue ;
+    rdfs:label "example signature value"@en ;
+    xmldsig:hasEncodedValue "AQID"^^xsd:base64Binary ;
+    xmldsig:inheresInSignature xmldsig:exampleSignature .
+
+xmldsig:exampleDigest a xmldsig:DigestValue ;
+    rdfs:label "example digest value"@en ;
+    xmldsig:hasEncodedValue "AQID"^^xsd:base64Binary ;
+    xmldsig:inheresInReference xmldsig:exampleReference .
+
+xmldsig:exampleReference a xmldsig:ReferenceElement ;
+    rdfs:label "example Reference element"@en ;
+    xmldsig:referenceUri "https://example.invalid/resource"^^xsd:anyURI .
+
+xmldsig:exampleInclusive a c14n:InclusiveCanonicalization ;
+    rdfs:label "example inclusive canonicalization"@en .
+
+xmldsig:exampleSigning a xmldsig:Signing ;
+    rdfs:label "example signing"@en ;
+    xmldsig:appliesCanonicalization xmldsig:exampleInclusive ;
+    xmldsig:hasReferenceGeneration xmldsig:exampleReferenceGeneration .
+
+xmldsig:exampleReferenceGeneration a xmldsig:ReferenceGeneration ;
+    rdfs:label "example reference generation"@en .
+
+xmldsig:exampleOutcome a xmldsig:SuccessfulCoreValidation ;
+    rdfs:label "example successful core validation"@en .
+
+xmldsig:exampleValidation a xmldsig:CoreValidation ;
+    rdfs:label "example core validation"@en ;
+    xmldsig:hasOutcome xmldsig:exampleOutcome .
+
+xmldsig:exampleApplication a xmldsig:SignatureApplication ;
+    rdfs:label "example signature application"@en ;
+    xmldsig:performs xmldsig:exampleSigning .
+
+xmldsig:dsigNamespace a xmldsig:SignatureNamespace ;
+    rdfs:label "dsig namespace"@en ;
+    rdfs:comment "The namespace URI http://www.w3.org/2000/09/xmldsig# used by this Recommendation."@en .
+
+xmldsig:dsig11Namespace a xmldsig:SignatureNamespace ;
+    rdfs:label "dsig11 namespace"@en ;
+    rdfs:comment "The namespace URI http://www.w3.org/2009/xmldsig11# introduced by this Recommendation."@en .
+
+xmldsig:canonicalXml10 a xmldsig:AlgorithmIdentifier ;
+    rdfs:label "Canonical XML 1.0 identifier"@en ;
+    rdfs:comment "Names Canonical XML 1.0 of 15 March 2001. That method is cited and is not c14n:InclusiveCanonicalization."@en .
+
+xmldsig:sha256 a xmldsig:AlgorithmIdentifier ;
+    rdfs:label "SHA-256 identifier"@en ;
+    rdfs:comment "Names SHA-256. The hash procedure is FIPS 180-3, cited and not implemented in OWL."@en .
