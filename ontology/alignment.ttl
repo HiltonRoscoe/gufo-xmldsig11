@@ -1,0 +1,29 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith.
+# It does not declare that property.
+#
+# The signature element is not aligned here. The edition test passes:
+# both strings are XML 1.0 Fifth Edition, 26 November 2008, and no owner
+# axiom of xml1:Element is false of a signature element. That class is a
+# subclass in ontology/signature.ttl.
+#
+# A data object is the same idea as a document only when the octets are an
+# XML document. This owner axiom is false of the data object: a document has
+# exactly one document element and exactly one document type. Signed octets
+# need not be one document element. Related, different identity.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmldsig#signature> ;
+    dc:title "gUFO-XML Signature 1.1 alignment"@en ;
+    rdfs:comment """markup:alignsWith only. The signature element is a subclass of xml1:Element and is not aligned. The data object aligns with xml1:Document and is not a subclass of it."""@en .
+
+xml1:Document a owl:NamedIndividual .
+
+xmldsig:DataObject a owl:NamedIndividual ;
+    markup:alignsWith xml1:Document .

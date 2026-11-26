@@ -1,0 +1,85 @@
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. This file declares no domain class.
+#
+# The document is XML Signature Syntax and Processing Version 1.1,
+# W3C Recommendation 11 April 2013. A signature value is not that document
+# and is not the signing event. The signing is an event.
+#
+# XML 1.0. The normative entry names Extensible Markup Language (XML) 1.0
+# (Fifth Edition), 26 November 2008. gUFO-XML models that edition.
+# The edition test passes. No owner axiom of xml1:Element is false of a
+# signature element: an element has exactly one element type, and tags are
+# not omitted. Narrowing is in ontology/signature.ttl. The signature element
+# is not markup:alignsWith the XML element, because the edition test passed.
+# A data object is not a document. That alignment is ontology/alignment.ttl.
+# This spine imports https://hiltonroscoe.com/ns/gufo/xml# .
+# It does not import https://hiltonroscoe.com/ns/gufo/xml11# .
+#
+# Namespaces in XML 1.0 (Third Edition), 8 December 2009, is the modeled
+# edition of https://hiltonroscoe.com/ns/gufo/xmlns# . This ontology does not
+# declare an expanded-name class, so it does not import that ontology.
+#
+# Canonical XML. The board edge is gufo-c14n11-20 at
+# a61e6816a1be1d7c70494e38227f25559147e000.
+# Canonical XML 1.1, 2 May 2008, is the inclusive event in
+# https://hiltonroscoe.com/ns/gufo/c14n#canonicalization .
+# Exclusive XML Canonicalization 1.0, 18 July 2002, is the exclusive event
+# in that same module. This spine imports that module.
+# Canonicalization is an event. It is not redeclared here, and it is not a
+# subclass of a document. Canonical XML 1.0, 15 March 2001, is cited and is
+# not that inclusive event.
+#
+# XSD structures. The Recommendation cites XML Schema Part 1: Structures
+# Second Edition, 28 October 2004. gUFO-XSD Structures at
+# 77beeda9d0cd3df1c685ccb9f5488ac4672c5889 models the 5 April 2012 edition.
+# The components module uses ValidationRun and does not declare it. The
+# validation module declares the class and is not imported by the components
+# module. Importing the validation module does not declare the name for the
+# components document. This ontology does not use ValidationRun, so it does
+# not import either module and does not declare the class. Structures
+# classes, information items, and datatype classes are not redeclared.
+# The signature element declaration is a type in this namespace. It is not
+# an element.
+#
+# Algorithms (RSA, HMAC, SHA, DSA, ECDSA, and the rest) are citations.
+# They are recorded. They are not OWL implementations.
+# XML Signature 2.0, Candidate Recommendation 24 January 2012, is recorded
+# in ontology/citations.ttl. No class is taken from that draft.
+# There is no class named Document.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <https://hiltonroscoe.com/ns/gufo/xml#> ,
+            <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
+    dc:title "gUFO-XML Signature Syntax and Processing Version 1.1 spine"@en ;
+    rdfs:comment """
+        Spine of XML Signature Syntax and Processing Version 1.1,
+        W3C Recommendation 11 April 2013.
+        Imports gUFO, markup, XML 1.0 Fifth Edition, and the canonicalization
+        event module.
+        No domain class is declared in this file.
+        The signature element narrows xml1:Element. The edition strings match.
+        A data object aligns with xml1:Document and is not a subclass of it.
+        Canonicalization is the imported event, not a document subclass.
+        ValidationRun is not used and is not declared. Structures classes are
+        not redeclared. The signature element declaration is a type here, not an element.
+        Algorithms and XML Signature 2.0, Candidate Recommendation 24 January 2012,
+        are recorded and not axiomatized.
+        Do not paste specification text.
+        xmldsig:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xmldsig:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
