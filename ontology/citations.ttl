@@ -59,17 +59,17 @@ xmldsig:citedC14n10 a markup:Recommendation , markup:ReferencedPublication ;
     rdfs:label "Canonical XML 1.0"@en ;
     rdfs:comment "Section 6.5.1 requires Canonical XML 1.0 of 15 March 2001. gufo-c14n11-20 does not model that date. The identifier is xmldsig:AlgorithmIdentifier. It is not c14n:InclusiveCanonicalization and not a document subclass."@en .
 
-# Cited edition differs. modeledBy names the ontology IRI. The spine imports the components module, not this IRI.
+# Cited edition differs. modeledBy names the ontology IRI. No module imports that IRI.
 xmldsig:citedXsdStructures a markup:Recommendation , markup:ReferencedPublication ;
     cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
     rdfs:label "XML Schema Part 1 Second Edition"@en ;
-    rdfs:comment "The Recommendation cites XML Schema Part 1: Structures Second Edition, 28 October 2004. gUFO-XSD Structures models the 5 April 2012 edition. The binding imports the components module so an element declaration stays the powertype defined there. This record's modeledBy IRI is the structures spine, which no module in this ontology imports. The classes are not redeclared."@en .
+    rdfs:comment "The Recommendation cites XML Schema Part 1: Structures Second Edition, 28 October 2004. gUFO-XSD Structures models the 5 April 2012 edition. This record's modeledBy IRI is the structures spine. No module in this ontology imports that IRI, the components module, or the validation module. The components module uses ValidationRun and does not declare it. This ontology does not use that name and does not declare it. The classes are not redeclared."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xsdstr#>
     cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" ;
     rdfs:label "gUFO-XSD Structures"@en ;
-    rdfs:comment "The ontology document that models XSD 1.1 Part 1: Structures, 5 April 2012. Not directly imported. The imported module is https://hiltonroscoe.com/ns/gufo/xsdstr#components."@en .
+    rdfs:comment "The ontology document that models XSD 1.1 Part 1: Structures, 5 April 2012. Not imported. Its components module uses ValidationRun and does not declare that class. This ontology does not use that name."@en .
 
 xmldsig:citedXsdDatatypes a markup:Recommendation , markup:ReferencedPublication ;
     cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;

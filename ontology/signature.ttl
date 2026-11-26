@@ -1,8 +1,6 @@
 @prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
 @prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
-@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
-@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
@@ -28,10 +26,11 @@
 # This module does not redeclare them and does not subclass a document with them.
 # Canonical XML 1.0, 15 March 2001, is not the inclusive event of 2 May 2008.
 #
-# Structures. An element declaration is xsdstr:ElementDeclaration, a powertype
-# over infoset:ElementInformationItem. This module does not redeclare that
-# class, the information item, or a datatype class. The declaration is not an
-# element. The Signature element is not that declaration.
+# Structures. The components module uses ValidationRun and does not declare it.
+# This module does not use that name, does not declare it, and does not import
+# the components module or the validation module. The signature element
+# declaration is a type in this namespace. It is not an element. Structures
+# classes, information items, and datatype classes are not redeclared.
 #
 # Algorithms are citations. RSA, HMAC, SHA, DSA, and ECDSA are not implemented
 # here. XML Signature 2.0, Candidate Recommendation 24 January 2012, is not
@@ -43,8 +42,9 @@
     rdfs:comment """
         Domain module. The publication is the 11 April 2013 Recommendation.
         A signature value is a quality. The signing is an event.
-        Canonicalization is the imported event. Element declarations are the
-        imported powertype. Algorithms are not implemented in this module.
+        Canonicalization is the imported event. The signature element declaration
+        is a type in this namespace, not an element. ValidationRun is not used.
+        Algorithms are not implemented in this module.
     """@en .
 
 skos:definition a owl:AnnotationProperty .
@@ -394,13 +394,12 @@ xmldsig:AlgorithmIdentifier a owl:Class , gufo:AbstractIndividualType ;
     cov:clauseNumber "sec-Algorithms" .
 
 # ---------------------------------------------------------------------------
-# The Signature element declaration. Imported powertype. Not an element.
+# The Signature element declaration. A type in this namespace. Not an element.
 # ---------------------------------------------------------------------------
 
-xmldsig:signatureElementDeclaration a owl:Class , xsdstr:ElementDeclaration , gufo:Type ;
-    gufo:categorizes infoset:ElementInformationItem ;
+xmldsig:signatureElementDeclaration a owl:Class , gufo:Type ;
     rdfs:label "Signature element declaration"@en ;
-    skos:definition "The element declaration for the Signature element. Its instances classify element information items. The declaration is not an element and not an element information item."@en ;
-    rdfs:comment "Types, then Type. Not a subclass of infoset:ElementInformationItem. That class is not redeclared. Not a subclass of xml1:Element. The structures class xsdstr:ElementDeclaration is not redeclared. A specific declaration is an instance of the powertype and a type, and the gUFO categorization shape asks for a subclass of the information item that this declaration does not assert."@en ;
+    skos:definition "The element declaration for the Signature element. It is a type. It is not an element and not the signing event."@en ;
+    rdfs:comment "Types, then Type. Not a subclass of xml1:Element. The components module of gUFO-XSD Structures uses ValidationRun and does not declare that class. This ontology does not use that name and does not declare it, so it does not import that module. Structures classes are not redeclared."@en ;
     cov:clauseNumber "sec-Schema" ;
     cov:clauseNumber "sec-xsdSchema" .

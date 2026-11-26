@@ -37,11 +37,14 @@
 # XSD structures. The Recommendation cites XML Schema Part 1: Structures
 # Second Edition, 28 October 2004. gUFO-XSD Structures at
 # 77beeda9d0cd3df1c685ccb9f5488ac4672c5889 models the 5 April 2012 edition.
-# The binding imports https://hiltonroscoe.com/ns/gufo/xsdstr#components
-# so an element declaration stays the powertype defined there.
-# This spine does not redeclare structures classes, information items, or
-# datatype classes. An element declaration categorizes element information
-# items. It is not an element.
+# The components module uses ValidationRun and does not declare it. The
+# validation module declares the class and is not imported by the components
+# module. Importing the validation module does not declare the name for the
+# components document. This ontology does not use ValidationRun, so it does
+# not import either module and does not declare the class. Structures
+# classes, information items, and datatype classes are not redeclared.
+# The signature element declaration is a type in this namespace. It is not
+# an element.
 #
 # Algorithms (RSA, HMAC, SHA, DSA, ECDSA, and the rest) are citations.
 # They are recorded. They are not OWL implementations.
@@ -53,19 +56,19 @@
     owl:imports <http://purl.org/nemo/gufo#> ,
             <https://hiltonroscoe.com/ns/gufo/markup#> ,
             <https://hiltonroscoe.com/ns/gufo/xml#> ,
-            <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ,
-            <https://hiltonroscoe.com/ns/gufo/xsdstr#components> ;
+            <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
     dc:title "gUFO-XML Signature Syntax and Processing Version 1.1 spine"@en ;
     rdfs:comment """
         Spine of XML Signature Syntax and Processing Version 1.1,
         W3C Recommendation 11 April 2013.
-        Imports gUFO, markup, XML 1.0 Fifth Edition, the canonicalization
-        event module, and XSD 1.1 structures components.
+        Imports gUFO, markup, XML 1.0 Fifth Edition, and the canonicalization
+        event module.
         No domain class is declared in this file.
         The signature element narrows xml1:Element. The edition strings match.
         A data object aligns with xml1:Document and is not a subclass of it.
         Canonicalization is the imported event, not a document subclass.
-        Element declarations are the structures powertype and are not redeclared.
+        ValidationRun is not used and is not declared. Structures classes are
+        not redeclared. The signature element declaration is a type here, not an element.
         Algorithms and XML Signature 2.0, Candidate Recommendation 24 January 2012,
         are recorded and not axiomatized.
         Do not paste specification text.

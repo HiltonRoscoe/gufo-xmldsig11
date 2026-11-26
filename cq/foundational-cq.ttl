@@ -8,7 +8,7 @@
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/xmldsig#foundational-cq> a owl:Ontology ;
     dc:title "XML Signature 1.1 spine competency questions"@en ;
-    rdfs:comment "The spine imports gUFO, markup, XML 1.0, the canonicalization event module, and XSD structures components. The absence of a domain class is a check of the spine file, not an open-world question."@en .
+    rdfs:comment "The spine imports gUFO, markup, XML 1.0, and the canonicalization event module. The absence of a domain class is a check of the spine file, not an open-world question."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xmldsig#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -50,12 +50,3 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/xmldsig#> owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/xmldsig#cq-imports-xsdstr-components> a cq:Question ;
-    cq:id "imports-xsdstr-components" ;
-    cq:polarity "positive" ;
-    cq:form "entailment" ;
-    cq:expectedCount 1 ;
-    cq:sparql """
-        PREFIX owl: <http://www.w3.org/2002/07/owl#>
-        ASK { <https://hiltonroscoe.com/ns/gufo/xmldsig#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#components> }
-        """ .

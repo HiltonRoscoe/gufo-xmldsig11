@@ -5,7 +5,6 @@ import com.hiltonroscoe.gufo.harness.gate.CoverageSpec;
 import com.hiltonroscoe.gufo.harness.gate.CqCatalog;
 import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
-import com.hiltonroscoe.gufo.harness.gate.GateResult;
 import com.hiltonroscoe.gufo.harness.gate.PublicationTransform;
 import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import com.hiltonroscoe.gufo.harness.html.ProvisionExtractor;
@@ -34,8 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * XML Signature Syntax and Processing Version 1.1, 11 April 2013.
  * The spine declares no domain class. The signature element narrows the XML
- * element. Canonicalization is the imported event. The element declaration is
- * the structures powertype and is not an element.
+ * element. Canonicalization is the imported event. ValidationRun is not used
+ * and is not declared.
  */
 class FoundationalGateTest {
 
@@ -46,10 +45,8 @@ class FoundationalGateTest {
     private static final String C14N_EVENTS = "https://hiltonroscoe.com/ns/gufo/c14n#canonicalization";
     private static final String XSDSTR = "https://hiltonroscoe.com/ns/gufo/xsdstr#";
     private static final String XSDSTR_COMPONENTS = "https://hiltonroscoe.com/ns/gufo/xsdstr#components";
-    private static final String INFOSET = "https://hiltonroscoe.com/ns/gufo/infoset#";
-    private static final String INFOSET_ITEMS = "https://hiltonroscoe.com/ns/gufo/infoset#information-items";
+    private static final String XSDSTR_VALIDATION = "https://hiltonroscoe.com/ns/gufo/xsdstr#validation";
     private static final String XSDDT = "https://hiltonroscoe.com/ns/gufo/xsddt#";
-    private static final String XSDDT_VALUES = "https://hiltonroscoe.com/ns/gufo/xsddt#values";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final Pattern LEAF = Pattern.compile("isLeaf(?:\\s*>)?\\s+true");
     private static final ProvisionExtractor.Conformance CONFORMANCE =
@@ -62,7 +59,6 @@ class FoundationalGateTest {
             "imports-markup",
             "imports-xml",
             "imports-c14n",
-            "imports-xsdstr-components",
             "element-is-xml-element",
             "value-is-quality",
             "signing-is-event",
@@ -116,17 +112,11 @@ class FoundationalGateTest {
         Path xml = sibling("gufo-xml1.0", "ontology", "foundational.ttl");
         Path c14n = sibling("gufo-c14n11-20", "ontology", "foundational.ttl");
         Path c14nEvents = sibling("gufo-c14n11-20", "ontology", "canonicalization.ttl");
-        Path structures = sibling("gufo-xsd11-structures", "ontology", "foundational.ttl");
-        Path components = declareValidationRun(sibling("gufo-xsd11-structures", "ontology", "components.ttl"));
-        Path infoset = sibling("gufo-infoset", "ontology", "foundational.ttl");
-        Path items = sibling("gufo-infoset", "ontology", "information-items.ttl");
-        Path datatypes = sibling("gufo-xsd11-datatypes", "ontology", "foundational.ttl");
-        Path values = sibling("gufo-xsd11-datatypes", "ontology", "values.ttl");
-        for (Path required : List.of(
-                markup, xml, c14n, c14nEvents, structures, components, infoset, items, datatypes, values)) {
+        for (Path required : List.of(markup, xml, c14n, c14nEvents)) {
             assertTrue(Files.isRegularFile(required),
                     "sibling ontology is required and was not found: " + required);
         }
+        assertPins();
 
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),
@@ -138,53 +128,20 @@ class FoundationalGateTest {
                 new SupportOntology(MARKUP, markup),
                 new SupportOntology(XML, xml),
                 new SupportOntology(C14N, c14n),
-                new SupportOntology(C14N_EVENTS, c14nEvents),
-                new SupportOntology(XSDSTR, structures),
-                new SupportOntology(XSDSTR_COMPONENTS, components),
-                new SupportOntology(INFOSET, infoset),
-                new SupportOntology(INFOSET_ITEMS, items),
-                new SupportOntology(XSDDT, datatypes),
-                new SupportOntology(XSDDT_VALUES, values)),
+                new SupportOntology(C14N_EVENTS, c14nEvents)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
-        assertAcceptedCategorizationReport(result);
+        assertTrue(result.passed(), result.report());
     }
 
     /**
-     * The Signature element declaration instantiates the structures powertype
-     * and does not subclass the element information item. The gUFO
-     * categorization shape asks for that subclass. That one report is the
-     * explicit instance; every other gate check still has to pass.
+     * Canonical XML and XSD structures stay at the reviewed pins. This ontology
+     * does not import the structures modules.
      */
-    private static void assertAcceptedCategorizationReport(GateResult result) {
-        assertTrue(result.profile().passed(), result.report());
-        assertTrue(result.reasoner().passed(), result.report());
-        assertTrue(result.useRules().passed(), result.report());
-        assertTrue(result.competencyQuestions().stream().allMatch(cq -> cq.passed()), result.report());
-        assertTrue(result.coverage() != null && result.coverage().passed(), result.report());
-        assertTrue(result.reference() != null && result.reference().passed(), result.report());
-        var violations = result.shacl().violations();
-        String joined = String.join("\n", violations);
-        assertEquals(1, violations.size(), result.report());
-        assertTrue(joined.contains("must be subclasses of the categorized base type"), joined);
-        assertTrue(joined.contains(XSDSTR + "ElementDeclaration"), joined);
-    }
-
-    /**
-     * The components module disjoints an assertion from xsdstr:ValidationRun.
-     * That class is declared in the validation module, which the components
-     * module does not import. Declaring the class on the loaded document keeps
-     * the import OWL 2 DL. This ontology adds no validation axiom.
-     */
-    private static Path declareValidationRun(Path components) throws Exception {
-        String body = Files.readString(components, StandardCharsets.UTF_8);
-        if (body.contains("xsdstr:ValidationRun a owl:Class")) {
-            return components;
-        }
-        Path patched = Files.createTempFile("xsdstr-components-", ".ttl");
-        patched.toFile().deleteOnExit();
-        Files.writeString(patched, body + "\nxsdstr:ValidationRun a owl:Class .\n", StandardCharsets.UTF_8);
-        return patched;
+    private static void assertPins() throws Exception {
+        String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
+        assertTrue(lock.contains("gufo-c14n11-20=a61e6816a1be1d7c70494e38227f25559147e000"), lock);
+        assertTrue(lock.contains("gufo-xsd11-structures=77beeda9d0cd3df1c685ccb9f5488ac4672c5889"), lock);
     }
 
     private static void assertSpineImports() throws Exception {
@@ -192,8 +149,7 @@ class FoundationalGateTest {
                 "http://purl.org/nemo/gufo#",
                 MARKUP,
                 XML,
-                C14N_EVENTS,
-                XSDSTR_COMPONENTS), importIris(ROOT.resolve("ontology/foundational.ttl")));
+                C14N_EVENTS), importIris(ROOT.resolve("ontology/foundational.ttl")));
     }
 
     private static void assertSignatureNarrowsTheXmlElement() throws Exception {
@@ -217,6 +173,8 @@ class FoundationalGateTest {
         for (Path file : files) {
             Set<String> imports = importIris(file);
             assertFalse(imports.contains(XSDSTR), file.getFileName() + " imports the structures spine");
+            assertFalse(imports.contains(XSDSTR_COMPONENTS), file.getFileName() + " imports structures components");
+            assertFalse(imports.contains(XSDSTR_VALIDATION), file.getFileName() + " imports structures validation");
             assertFalse(imports.contains(XSDDT), file.getFileName() + " imports the datatypes spine");
             assertFalse(imports.contains(C14N), file.getFileName() + " imports the canonicalization spine");
             assertFalse(imports.contains("https://hiltonroscoe.com/ns/gufo/citation#"),
@@ -224,6 +182,8 @@ class FoundationalGateTest {
             assertFalse(imports.contains("https://hiltonroscoe.com/ns/gufo/xmlns#"),
                     file.getFileName() + " imports Namespaces");
             String text = Files.readString(file, StandardCharsets.UTF_8);
+            assertFalse(text.contains("xsdstr:ValidationRun"), file.getFileName() + " names ValidationRun");
+            assertFalse(text.contains("xsdstr:ElementDeclaration"), file.getFileName() + " uses the structures element declaration");
             assertFalse(text.contains("xmldsig:Document"), file.getFileName() + " declares a Document class");
             assertFalse(text.contains("rdfs:subClassOf xml1:Document"),
                     file.getFileName() + " subclasses the XML document");

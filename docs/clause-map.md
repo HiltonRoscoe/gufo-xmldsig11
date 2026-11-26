@@ -3,7 +3,7 @@
 XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
 Namespace `https://hiltonroscoe.com/ns/gufo/xmldsig#`, prefix `xmldsig`.
 
-The document is `xmldsig:XmlSignatureRecommendation`. A signature value is the quality `xmldsig:SignatureValue`. The signing is the event `xmldsig:Signing`. Canonicalization is the imported event `c14n:Canonicalization`, not a document. An element declaration is `xsdstr:ElementDeclaration` from the structures module at `77beeda9d0cd3df1c685ccb9f5488ac4672c5889`. Algorithms, and XML Signature 2.0 (Candidate Recommendation 24 January 2012), are citations.
+The document is `xmldsig:XmlSignatureRecommendation`. A signature value is the quality `xmldsig:SignatureValue`. The signing is the event `xmldsig:Signing`. Canonicalization is the imported event `c14n:Canonicalization`, not a document. An element declaration is `xmldsig:signatureElementDeclaration`, a type, not an element. Structures stays pinned at `77beeda9d0cd3df1c685ccb9f5488ac4672c5889` and is not imported: its components module uses ValidationRun without declaring it. Algorithms, and XML Signature 2.0 (Candidate Recommendation 24 January 2012), are citations.
 
 The signature element is a subclass of `xml1:Element`. The cited edition and the modeled edition are both XML 1.0 Fifth Edition, 26 November 2008. A data object aligns with `xml1:Document` and is not a subclass of it.
 
