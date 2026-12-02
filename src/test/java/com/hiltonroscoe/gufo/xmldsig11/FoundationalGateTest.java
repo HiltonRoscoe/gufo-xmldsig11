@@ -141,7 +141,7 @@ class FoundationalGateTest {
     private static void assertPins() throws Exception {
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
         assertTrue(lock.contains("gufo-c14n11-20=a61e6816a1be1d7c70494e38227f25559147e000"), lock);
-        assertTrue(lock.contains("gufo-xsd11-structures=77beeda9d0cd3df1c685ccb9f5488ac4672c5889"), lock);
+        assertTrue(lock.contains("gufo-xsd11-structures=8382c64c0db3ab3e34429a59ae107d6497d73014"), lock);
     }
 
     private static void assertSpineImports() throws Exception {
