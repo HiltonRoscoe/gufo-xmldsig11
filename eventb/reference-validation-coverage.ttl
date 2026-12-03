@@ -1,0 +1,95 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+
+# Accepted reference comparison. Not part of the reasoned ontology. The
+# signature module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#reference-validation-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Signature reference-validation Event-B coverage"@en ;
+    rdfs:comment "The reference-validation definition in section 10 of the 11 April 2013 recommendation. The development is eventb/reference-validation/. A mismatch is recorded, not machined."@en .
+
+xmldsig:EventB-match-digest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "context" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "DigestMatch.buc" ;
+    ebcov:rodinElement "DigestValue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: the generated digest and the stated digest are qualities. The guard quantifies over that carrier. The set is not an enumeration. The quality stays disjoint from xmldsig:DigestValueElement."@en ;
+    rdfs:label "match digest carrier Event-B coverage"@en .
+
+xmldsig:EventB-match-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DigestMatch.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: none; class: Transition; claim: phase is pending or matched. Enumerated machine state. Not a gUFO class and not xmldsig:SuccessfulCoreValidation."@en ;
+    rdfs:label "match phase Event-B coverage"@en .
+
+xmldsig:EventB-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceValidation.bum" ;
+    ebcov:rodinElement "match" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "generated∈DigestValue" ;
+    ebcov:guard "stated∈DigestValue" ;
+    ebcov:guard "generated=stated" ;
+    ebcov:guard "identified∈BOOL" ;
+    ebcov:guard "identified=TRUE" ;
+    ebcov:guard "transformed∈BOOL" ;
+    ebcov:guard "transformed=TRUE" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: SignedInfo is in canonical form, the content has been identified and transformed, and the generated digest is the stated digest, then phase ≔ matched. Section 10 defines reference validation as that match. Clause 3.2.1 canonicalizes SignedInfo before the comparison. The boolean guards are the conjunction, which this fragment writes as separate guards. The canonicalization octet procedure stays on gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a and is not restated. The digest algorithm stays a citation. A mismatch is not an after-value of this event."@en ;
+    rdfs:label "match Event-B coverage"@en .
+
+xmldsig:EventB-match-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceValidation_flag.bum" ;
+    ebcov:rodinElement "match" ;
+    ebcov:refines "match" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "generated∈DigestValue" ;
+    ebcov:guard "stated∈DigestValue" ;
+    ebcov:guard "generated=stated" ;
+    ebcov:guard "identified∈BOOL" ;
+    ebcov:guard "identified=TRUE" ;
+    ebcov:guard "transformed∈BOOL" ;
+    ebcov:guard "transformed=TRUE" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "digestMatched ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: the same match, then phase ≔ matched and digestMatched ≔ TRUE. The concrete event records the acceptance. The flag is not xmldsig:SuccessfulCoreValidation."@en ;
+    rdfs:label "match refinement Event-B coverage"@en .
+
+xmldsig:EventB-match-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceValidation_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: phase=matched exactly when digestMatched is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "match gluing invariant"@en .
+
+xmldsig:EventB-digest-matched a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceValidation_flag.bum" ;
+    ebcov:rodinElement "digestMatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: none; class: Transition; claim: digestMatched records that the two digest qualities are the same individual. The flag is machine state. It is not a failure situation."@en ;
+    rdfs:label "digestMatched flag Event-B coverage"@en .

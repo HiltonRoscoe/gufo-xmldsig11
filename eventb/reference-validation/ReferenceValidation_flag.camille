@@ -1,0 +1,42 @@
+machine ReferenceValidation_flag /* Concrete flag for ReferenceValidation. phase is retained. digestMatched records the accepted comparison. The gluing invariant is phase = matched exactly when digestMatched is TRUE. */
+
+refines ReferenceValidation
+
+sees DigestMatch
+
+variables
+  phase /* Retained from ReferenceValidation. */
+  digestMatched /* The generated digest is the stated digest. Not a failure class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_matched digestMatched∈BOOL
+  @glue phase=matched⇔digestMatched=TRUE /* Gluing invariant. Acceptance is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_matched digestMatched ≔ FALSE
+  end
+
+  event match /* Same equal digest qualities as the abstract event, and record the acceptance. */
+  refines match
+  any generated stated identified transformed canonical
+  where
+  @grd_phase phase=pending
+  @grd_generated generated∈DigestValue
+  @grd_stated stated∈DigestValue
+  @grd_equal generated=stated
+  @grd_identified_bool identified∈BOOL
+  @grd_identified identified=TRUE
+  @grd_transformed_bool transformed∈BOOL
+  @grd_transformed transformed=TRUE
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ matched
+  @act_matched digestMatched ≔ TRUE
+  end
+
+end

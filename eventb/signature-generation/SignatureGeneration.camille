@@ -1,0 +1,29 @@
+machine SignatureGeneration /* Clauses 3.1 and 3.1.2 calculate the signature value after reference generation and after the canonical form is available. The element constructions are a different sentence. */
+
+sees SignatureCalculation
+
+variables
+  phase /* Whether the signature value has been calculated. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event sign /* Clauses 3.1 and 3.1.2. The value is calculated over the canonical form of signed information that already includes the references. */
+  any references canonical
+  where
+  @grd_phase phase=pending
+  @grd_references_bool references∈BOOL
+  @grd_references references=TRUE
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ signed
+  end
+
+end

@@ -1,0 +1,30 @@
+machine SignatureValidation /* Clause 3.2.2 and the section 10 definition confirm the signature value against the canonical form. The key source is a different sentence. The cryptographic algorithm is not this event. */
+
+sees ValueMatch
+
+variables
+  phase /* Whether this confirmation has accepted the signature value. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event confirm /* The canonical form is the form that is used, and the computed signature value is the stated signature value. */
+  any computed stated canonical
+  where
+  @grd_phase phase=pending
+  @grd_computed computed∈SignatureValue
+  @grd_stated stated∈SignatureValue
+  @grd_equal computed=stated
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ confirmed
+  end
+
+end

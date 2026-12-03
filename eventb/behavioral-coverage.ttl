@@ -1,0 +1,476 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences that are not the four developments. Not part of the reasoned
+# ontology. Does not import the signature module. A classified sentence
+# takes its closure from https://hiltonroscoe.com/ns/gufo/xmldsig#signature,
+# which imports the spine, which imports gUFO, markup, XML 1.0, and
+# https://hiltonroscoe.com/ns/gufo/c14n#canonicalization.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Signature Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Classification, shapes, undetermined readings, missing imports, and the formulas the Event-B fragment rejects. The four machines are not repeated."@en .
+
+xmldsig:EventB-unaddressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sotd" ;
+    ebcov:clauseNumber "toc" ;
+    ebcov:clauseNumber "sec-Design" ;
+    ebcov:clauseNumber "sec-Acknowledgements" ;
+    ebcov:clauseNumber "sec-Overview" ;
+    ebcov:clauseNumber "sec-o-Simple" ;
+    ebcov:clauseNumber "sec-o-Reference" ;
+    ebcov:clauseNumber "sec-o-SignatureProperty" ;
+    ebcov:clauseNumber "sec-o-Manifest" ;
+    ebcov:clauseNumber "sec-Processing" ;
+    ebcov:clauseNumber "sec-ReferenceProcessingModel" ;
+    ebcov:clauseNumber "sec-Same-Document" ;
+    ebcov:clauseNumber "sec-KeyName" ;
+    ebcov:clauseNumber "sec-DSAKeyValue" ;
+    ebcov:clauseNumber "sec-RSAKeyValue" ;
+    ebcov:clauseNumber "sec-ECKeyValue" ;
+    ebcov:clauseNumber "sec-ECParameters" ;
+    ebcov:clauseNumber "sec-RFC4050Compat" ;
+    ebcov:clauseNumber "sec-RetrievalMethod" ;
+    ebcov:clauseNumber "sec-X509Data" ;
+    ebcov:clauseNumber "dname-encrules" ;
+    ebcov:clauseNumber "sec-PGPData" ;
+    ebcov:clauseNumber "sec-SPKIData" ;
+    ebcov:clauseNumber "sec-MgmtData" ;
+    ebcov:clauseNumber "sec-keyconvenance" ;
+    ebcov:clauseNumber "sec-DEREncodedKeyValue" ;
+    ebcov:clauseNumber "sec-KeyInfoReference" ;
+    ebcov:clauseNumber "sec-AdditionalSyntax" ;
+    ebcov:clauseNumber "sec-PI" ;
+    ebcov:clauseNumber "sec-comments" ;
+    ebcov:clauseNumber "sec-MessageDigests" ;
+    ebcov:clauseNumber "sec-SHA-1" ;
+    ebcov:clauseNumber "sec-SHA-224" ;
+    ebcov:clauseNumber "sec-SHA-256" ;
+    ebcov:clauseNumber "sec-SHA-384" ;
+    ebcov:clauseNumber "sec-SHA-512" ;
+    ebcov:clauseNumber "sec-MACs" ;
+    ebcov:clauseNumber "sec-HMAC" ;
+    ebcov:clauseNumber "sec-SignatureAlg" ;
+    ebcov:clauseNumber "sec-DSA" ;
+    ebcov:clauseNumber "security-considerations-regarding-dsa-key-sizes" ;
+    ebcov:clauseNumber "sec-PKCS1" ;
+    ebcov:clauseNumber "security-considerations-regarding-rsa-key-sizes" ;
+    ebcov:clauseNumber "sec-ECDSA" ;
+    ebcov:clauseNumber "sec-c14nAlg" ;
+    ebcov:clauseNumber "sec-Canonical" ;
+    ebcov:clauseNumber "sec-Canonical11" ;
+    ebcov:clauseNumber "sec-ExcC14N10" ;
+    ebcov:clauseNumber "sec-TransformAlg" ;
+    ebcov:clauseNumber "sec-Canonicalization" ;
+    ebcov:clauseNumber "sec-Base-64" ;
+    ebcov:clauseNumber "sec-XPath" ;
+    ebcov:clauseNumber "sec-EnvelopedSignature" ;
+    ebcov:clauseNumber "sec-XSLT" ;
+    ebcov:clauseNumber "sec-XML-Canonicalization" ;
+    ebcov:clauseNumber "sec-XML-1" ;
+    ebcov:clauseNumber "sec-DOM-SAX" ;
+    ebcov:clauseNumber "sec-NamespaceContext" ;
+    ebcov:clauseNumber "sec-Security" ;
+    ebcov:clauseNumber "sec-Security-Transforms" ;
+    ebcov:clauseNumber "sec-Secure" ;
+    ebcov:clauseNumber "sec-Seen" ;
+    ebcov:clauseNumber "sec-See" ;
+    ebcov:clauseNumber "sec-Check" ;
+    ebcov:clauseNumber "sec-KeyLength" ;
+    ebcov:clauseNumber "sec-Errors" ;
+    ebcov:clauseNumber "sec-rngSchema" ;
+    ebcov:clauseNumber "references" ;
+    ebcov:clauseNumber "normative-references" ;
+    ebcov:clauseNumber "informative-references" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses no term, and no class declared in https://hiltonroscoe.com/ns/gufo/xmldsig#signature or in https://hiltonroscoe.com/ns/gufo/xmldsig# carries the clause number, so the closure document is not chosen. The procedure stops before a carrier is taken from either document. The status section and the contents list name no event. The design philosophy and the overview examples illustrate detached, enveloped, and enveloping arrangements and the elements already classified where those elements are declared. The acknowledgements name contributors. The processing overview names generation and validation, which are classified where those events are declared. The reference processing model and the same-document rules describe octet streams and XPath node-sets, including comment deletion and XPointer evaluation; the closure was not chosen, so an XPath class is not a carrier and the node-set edit is not rewritten as a flag. KeyName, the key values, retrieval, certificates, distinguished names, OpenPGP, SPKI, legacy management data, encrypted and derived keys, DER keys, and KeyInfoReference are syntax carried by the key-information element where that element is declared. The additional-syntax overview, processing instructions, and comments are character syntax beside the signature element. The digest, HMAC, and signature-algorithm sections cite FIPS 180-3, RFC 2104, FIPS 186-3, and RFC 3447. HMAC truncation shorter than half the hash would be length<half, which this family's Event-B fragment rejects, and that leaf has no document, so the comparison is not rewritten as a flag. The canonicalization algorithm sections name Canonical XML 1.0 as a citation and name the 2 May 2008 and 18 July 2002 events already discharged by gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a; those machines are not restated. The transform sections, including Base64, XPath, the enveloped-signature removal, and XSLT, name cited procedures and a node-set result; the closure was not chosen. The canonicalization considerations, the XML 1.0 constraints, and the DOM and SAX note are the XML processor pipeline already discharged by gufo-xml1.0 7cf79420a84b4269eefcb16cccf55d3fd5778bee and are not restated. Namespace context names Namespaces in XML, which this ontology does not import. The security sections are guidance. Unicode NFC is a citation. Error text is application wording. RELAX NG is an alternative spelling of the element declaration already classified. The bibliographies name other documents. XML Signature 2.0 is a citation and is not a leaf of this pin. Schema assessment stays on gufo-xsd11-structures 726b7d1f2539075b5d550c7cb720a14604a2ea3e and is not restated. Markup constraints and requirement levels stay on gufo-markup and are not restated."@en ;
+    rdfs:label "unaddressed Event-B coverage"@en .
+
+xmldsig:EventB-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "title" ;
+    ebcov:clauseNumber "w3c-recommendation-11-april-2013" ;
+    ebcov:clauseNumber "sec-Introduction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:XmlSignatureRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#XmlSignatureRecommendation; class: Classification; claim: subclass markup:Recommendation. The 11 April 2013 publication is that object. A signature value is not the publication, and the signing is not the publication."@en ;
+    rdfs:label "recommendation Event-B coverage"@en .
+
+xmldsig:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:XmlSignatureLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#XmlSignatureLanguage; class: Classification; claim: subclass markup:FormalLanguage. The rule-set is the abstract individual. It is not a second publication."@en ;
+    rdfs:label "language Event-B coverage"@en .
+
+xmldsig:EventB-requirement-words a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Editorial" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the capitalized requirement words are the RFC 2119 readings. They mark interoperability requirements. They are not a phase of xmldsig:Signing."@en ;
+    rdfs:label "requirement words Event-B coverage"@en .
+
+xmldsig:EventB-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Editorial" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureApplication ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureApplication; class: Classification; claim: subclass gufo:FunctionalComplex and the performs link to xmldsig:Signing. An application implements the required portions. It is an object. It is not the signing event. The XML processor pipeline stays on gufo-xml1.0 7cf79420a84b4269eefcb16cccf55d3fd5778bee and is not restated."@en ;
+    rdfs:label "application Event-B coverage"@en .
+
+xmldsig:EventB-xmlns-required a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Editorial" ;
+    ebcov:clauseNumber "sec-Versions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. Clause 1.1 and clause 1.3 require support for XML namespaces. This closure does not import that ontology, because this specification declares no expanded-name class. The requirement is not retargeted onto xmldsig:SignatureNamespace."@en ;
+    rdfs:label "namespaces requirement Event-B coverage"@en .
+
+xmldsig:EventB-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Versions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureNamespace; class: Classification; claim: the two namespace URIs this recommendation assigns. Implementations use those URIs. The prefixes are an optional editorial convention. The URIs are not an expanded-name class."@en ;
+    rdfs:label "namespace Event-B coverage"@en .
+
+xmldsig:EventB-any-technique a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Versions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 1.3 says an implementation may compute the RFC 6931 algorithm outputs by any technique that leads to the same output. The edition does not choose the technique, so this development has no algorithm event."@en ;
+    rdfs:label "any technique Event-B coverage"@en .
+
+xmldsig:EventB-syntax-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreSyntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureSyntaxElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureSyntaxElement; class: Classification; claim: subclass xml1:Element. The cited edition and the modeled edition are both XML 1.0 Fifth Edition, 26 November 2008. The element has one element type and its tags are not omitted. It is not a subclass of xml1:Document. The XML fatal-error stop and the entity treatment stay on gufo-xml1.0 7cf79420a84b4269eefcb16cccf55d3fd5778bee and are not restated."@en ;
+    rdfs:label "syntax element Event-B coverage"@en .
+
+xmldsig:EventB-element-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreSyntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: disjoint xmldsig:SignatureElement, xmldsig:SignedInfoElement, xmldsig:CanonicalizationMethodElement, xmldsig:SignatureMethodElement, xmldsig:ReferenceElement, xmldsig:TransformsElement, xmldsig:DigestMethodElement, xmldsig:DigestValueElement, xmldsig:SignatureValueElement, xmldsig:KeyInfoElement, xmldsig:KeyValueElement, xmldsig:ObjectElement, xmldsig:ManifestElement, and xmldsig:SignaturePropertiesElement. The thirteen element classes are pairwise disjoint. The disjointness is not a phase."@en ;
+    rdfs:label "element disjointness Event-B coverage"@en .
+
+xmldsig:EventB-signature-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Signature" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement and disjoint xmldsig:signatureElementDeclaration. The element carries signed information, a signature value, and optional key information and objects. It is not the signing event and not the element declaration."@en ;
+    rdfs:label "Signature element Event-B coverage"@en .
+
+xmldsig:EventB-signature-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Signature" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement; class: Shape; claim: order xmldsig:SignedInfoElement, xmldsig:SignatureValueElement, xmldsig:KeyInfoElement, xmldsig:ObjectElement. Those parts co-exist in one signature. Key information and objects may be absent. The shape is not a phase. Building the set of children is the rejected union sentence."@en ;
+    rdfs:label "Signature shape Event-B coverage"@en .
+
+xmldsig:EventB-signed-info-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignedInfo" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignedInfoElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignedInfoElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element gathers the canonicalization method, the signature method, and the references. It is not the signing event."@en ;
+    rdfs:label "SignedInfo element Event-B coverage"@en .
+
+xmldsig:EventB-signed-info-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignedInfo" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignedInfoElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignedInfoElement; class: Shape; claim: order xmldsig:CanonicalizationMethodElement, xmldsig:SignatureMethodElement, xmldsig:ReferenceElement. Those parts co-exist in one SignedInfo. The shape is not a phase. Building the set of children is the rejected union sentence."@en ;
+    rdfs:label "SignedInfo shape Event-B coverage"@en .
+
+xmldsig:EventB-canonicalization-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CanonicalizationMethod" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:CanonicalizationMethodElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#CanonicalizationMethodElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element names which canonicalization a signing applies. xmldsig:appliesCanonicalization ranges over c14n:Canonicalization. The element is not that event. Canonical XML 1.0 is a citation and is not c14n:InclusiveCanonicalization. Comment exclusion and relative-namespace failure stay on gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a and are not restated."@en ;
+    rdfs:label "CanonicalizationMethod Event-B coverage"@en .
+
+xmldsig:EventB-hmac-bound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureMethod" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: none; class: Transition; claim: a signature is invalid when the HMAC truncation length is below the larger of half the hash output and 80 bits. Clause 4.4.2 requires that comparison. The formula is rejected: this family's Event-B fragment has no less-than, so length<larger cannot be written. The sentence is not weakened to a flag that forgets the bound. The truncation length is not a class in this closure. xmldsig:FailedCoreValidation stays the situation type."@en ;
+    rdfs:label "HMAC truncation bound Event-B coverage"@en .
+
+xmldsig:EventB-hmac-implementation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureMethod" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.4.2 notes that some implementations reject every truncation shorter than the full hash output. The edition does not require that stricter bound."@en ;
+    rdfs:label "HMAC implementation bound Event-B coverage"@en .
+
+xmldsig:EventB-uri-omission a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-URI" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ReferenceElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceElement; class: Classification; claim: cardinality at most one reference omits xmldsig:referenceUri. The URI attribute may be omitted on at most one Reference in a Signature, so references and objects can be matched. The limit is not a phase. The URI stays a literal on the element."@en ;
+    rdfs:label "URI omission Event-B coverage"@en .
+
+xmldsig:EventB-signature-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureMethod" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureMethodElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureMethodElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element names the signature algorithm by a URI. It does not implement RSA, DSA, ECDSA, or HMAC."@en ;
+    rdfs:label "SignatureMethod Event-B coverage"@en .
+
+xmldsig:EventB-reference-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Reference" ;
+    ebcov:clauseNumber "sec-URI" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ReferenceElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement and datatype xmldsig:referenceUri. The element identifies a data object, the transforms, and the digest. The URI is a literal on the element, not a second URI class."@en ;
+    rdfs:label "Reference element Event-B coverage"@en .
+
+xmldsig:EventB-reference-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Reference" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ReferenceElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceElement; class: Shape; claim: order xmldsig:TransformsElement, xmldsig:DigestMethodElement, xmldsig:DigestValueElement. Those parts co-exist in one reference. Transforms may be absent. The shape is not a phase. Building the set of children is the rejected union sentence."@en ;
+    rdfs:label "Reference shape Event-B coverage"@en .
+
+xmldsig:EventB-transforms-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Transforms" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:TransformsElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#TransformsElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element lists the transforms. Each transform algorithm is a citation. The list element is not the transform computation."@en ;
+    rdfs:label "Transforms element Event-B coverage"@en .
+
+xmldsig:EventB-digest-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DigestMethod" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:DigestMethodElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestMethodElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element names the digest algorithm by a URI. It does not compute the digest. SHA stays a citation."@en ;
+    rdfs:label "DigestMethod Event-B coverage"@en .
+
+xmldsig:EventB-digest-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DigestValue" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:DigestValueElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValueElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement and disjoint xmldsig:DigestValue. The element spells a digest. The element is not the quality."@en ;
+    rdfs:label "DigestValue element Event-B coverage"@en .
+
+xmldsig:EventB-digest-quality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-DigestValue" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Classification; claim: subclass xmldsig:EncodedBinaryValue and functional xmldsig:inheresInReference. The quality carries the digest octets of one reference. The digest algorithm is not this quality. The calculation that brings the quality about is the reference-generation machine."@en ;
+    rdfs:label "digest quality Event-B coverage"@en .
+
+xmldsig:EventB-signature-value-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValue" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureValueElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValueElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement and disjoint xmldsig:SignatureValue. The element spells a signature value in base64. The element is not the quality and not the signing event."@en ;
+    rdfs:label "SignatureValue element Event-B coverage"@en .
+
+xmldsig:EventB-signature-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValue" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Classification; claim: subclass xmldsig:EncodedBinaryValue, disjoint xmldsig:Signing, disjoint xmldsig:DigestValue, and functional xmldsig:inheresInSignature. The quality inheres in one signature element. xmldsig:hasSignatureValue stays that link. The absence of the quality until signing is the signature-generation variable, not a second class."@en ;
+    rdfs:label "signature value Event-B coverage"@en .
+
+xmldsig:EventB-encoded-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CryptoBinary" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:EncodedBinaryValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#EncodedBinaryValue; class: Classification; claim: subclass gufo:Quality and functional xmldsig:hasEncodedValue. The literal is a base64 encoding and a subproperty of gufo:hasQualityValue. The quality is not an event. The byte-splitting procedure is not this classification."@en ;
+    rdfs:label "encoded value Event-B coverage"@en .
+
+xmldsig:EventB-key-info a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-KeyInfo" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:KeyInfoElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element carries key material used to check a signature. It does not associate that key with a person. Certificate and key encodings are citations."@en ;
+    rdfs:label "KeyInfo Event-B coverage"@en .
+
+xmldsig:EventB-key-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-KeyValue" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:KeyValueElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#KeyValueElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element carries a public key value inside key information. The arithmetic of the key is not this element."@en ;
+    rdfs:label "KeyValue Event-B coverage"@en .
+
+xmldsig:EventB-object-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Object" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ObjectElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ObjectElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element holds a data object, a manifest, or signature properties. It is not the data-object individual."@en ;
+    rdfs:label "Object element Event-B coverage"@en .
+
+xmldsig:EventB-manifest-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Manifest" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ManifestElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ManifestElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element collects references which core validation does not have to check. Which of those digests an application checks is not a determined after-state of xmldsig:CoreValidation."@en ;
+    rdfs:label "Manifest element Event-B coverage"@en .
+
+xmldsig:EventB-properties-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureProperties" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignaturePropertiesElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignaturePropertiesElement; class: Classification; claim: subclass xmldsig:SignatureSyntaxElement. The element collects additional claims about a signature. The separate properties recommendation is not axiomatized here."@en ;
+    rdfs:label "SignatureProperties Event-B coverage"@en .
+
+xmldsig:EventB-signing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:Signing ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; class: Classification; claim: subclass gufo:Event and disjoint xmldsig:CoreValidation and xmldsig:SignatureValidation. The signing is an event type. The disjointness does not order it. The value it calculates is the signature-generation machine. xmldsig:hasReferenceGeneration stays the link to reference generation."@en ;
+    rdfs:label "signing classification Event-B coverage"@en .
+
+xmldsig:EventB-reference-generation-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ReferenceGeneration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; class: Classification; claim: subclass gufo:Event and disjoint xmldsig:ReferenceValidation. Reference generation is an event type. The digest it calculates is the reference-generation machine. The disjointness is not that phase."@en ;
+    rdfs:label "reference generation classification Event-B coverage"@en .
+
+xmldsig:EventB-core-validation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:CoreValidation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#CoreValidation; class: Classification; claim: subclass gufo:Event and functional xmldsig:hasOutcome. Core validation applies reference validation and signature validation. The two steps are what the event is. The outcome situation is one. Listing the two steps does not by itself choose success or failure."@en ;
+    rdfs:label "core validation Event-B coverage"@en .
+
+xmldsig:EventB-outcome a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreValidation" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:CoreValidationOutcome ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#CoreValidationOutcome; class: Classification; claim: subclass gufo:Situation, with xmldsig:SuccessfulCoreValidation disjoint xmldsig:FailedCoreValidation. The outcome is a situation type. It is not an event and not a quality. The machines do not reclassify it."@en ;
+    rdfs:label "outcome Event-B coverage"@en .
+
+xmldsig:EventB-reference-validation-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:ReferenceValidation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; class: Classification; claim: subclass gufo:Event. Reference validation is an event type. The accepted comparison is the reference-validation machine. The class is not a digest algorithm."@en ;
+    rdfs:label "reference validation classification Event-B coverage"@en .
+
+xmldsig:EventB-signature-validation-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:SignatureValidation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; class: Classification; claim: subclass gufo:Event. Signature validation is an event type. The accepted confirmation is the signature-validation machine. The cryptographic check stays a citation."@en ;
+    rdfs:label "signature validation classification Event-B coverage"@en .
+
+xmldsig:EventB-algorithm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Algorithms" ;
+    ebcov:clauseNumber "sec-AlgID" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:AlgorithmIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#AlgorithmIdentifier; class: Classification; claim: a URI that names an algorithm defined by another specification. Instances do not compute SHA, HMAC, RSA, DSA, or ECDSA. The computation is not an event of this namespace."@en ;
+    rdfs:label "algorithm identifier Event-B coverage"@en .
+
+xmldsig:EventB-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Schema" ;
+    ebcov:clauseNumber "sec-xsdSchema" ;
+    ebcov:clauseNumber "sec-Editorial" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:signatureElementDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#signatureElementDeclaration; class: Classification; claim: a gufo:Type disjoint from xmldsig:SignatureElement. The element declaration is a type in this namespace. It is not an element and not the signing. Clause 1.1 says the standalone schema file is authoritative if it disagrees with the schema portions in the prose. Schema assessment is not this type. https://hiltonroscoe.com/ns/gufo/xsdstr#validation is not imported, and gufo-xsd11-structures 726b7d1f2539075b5d550c7cb720a14604a2ea3e is not restated."@en ;
+    rdfs:label "element declaration Event-B coverage"@en .
+
+xmldsig:EventB-data-object a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:DataObject ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DataObject; class: Classification; claim: the octets a signature digests or signs. They may be XML or some other octet sequence. xml1:Document has one document element and one document type, so these octets are not a subclass of that document. The alignment is markup:alignsWith and is not an import. There is no class named Document in this namespace."@en ;
+    rdfs:label "data object Event-B coverage"@en .
+
+xmldsig:EventB-signature-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmldsig:DataObject ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DataObject; class: Classification; claim: the data object sits outside the signature, inside an Object, or around the signature. Detached, enveloping, and enveloped are arrangements of individuals that are present together. They are not phases and not a second signature class. The ontology does not add an enumeration of the three forms."@en ;
+    rdfs:label "signature forms Event-B coverage"@en .
+
+xmldsig:EventB-signer-authentication a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 10 says signer authentication is an application decision and is out of scope of this specification. The edition does not choose an after-state for that decision."@en ;
+    rdfs:label "signer authentication Event-B coverage"@en .
+
+xmldsig:EventB-trust-validation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 10 says trust validation, including time stamps and signer-key integrity, is external to core validation. The edition does not choose that after-state."@en ;
+    rdfs:label "trust validation Event-B coverage"@en .
+
+xmldsig:EventB-transforms-chosen a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DataObject; class: Undetermined; claim: unresolved. Clause 3.1.1 applies the transforms as determined by the application. The edition does not choose one transform sequence, so the transformed octets are not a single after-state."@en ;
+    rdfs:label "chosen transforms Event-B coverage"@en .
+
+xmldsig:EventB-recommend-c14n11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: none; class: Undetermined; claim: unresolved. Clause 3.1.1 recommends that a signature application name the octet mapping explicitly and recommends Canonical XML 1.1 when an inclusive mapping is wanted. The recommendation does not require that choice. The 2 May 2008 octet procedure stays on gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a and is not restated."@en ;
+    rdfs:label "recommended canonicalization Event-B coverage"@en .
+
+xmldsig:EventB-reference-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:ReferenceElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceElement; class: Transition; claim: the reference's children gain the identification, the transforms, the digest algorithm, and the digest value. Clause 3.1.1 creates that element around those parts. The formula is rejected: this family's Event-B fragment has no union, so children ≔ children ∪ {reference} cannot be written. The sentence is not weakened to a flag that forgets which parts were added. The part order is the reference shape. The digest calculation is the reference-generation machine."@en ;
+    rdfs:label "reference union Event-B coverage"@en .
+
+xmldsig:EventB-signed-info-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:SignedInfoElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignedInfoElement; class: Transition; claim: SignedInfo's children gain the canonicalization method, the signature method, and the references. Clause 3.1.2 creates that element. The formula is rejected: this family's Event-B fragment has no union, so children ≔ children ∪ {signedInfo} cannot be written. The sentence is not weakened to a flag that forgets which parts were added. The part order is the SignedInfo shape. The signature value is the signature-generation machine."@en ;
+    rdfs:label "SignedInfo union Event-B coverage"@en .
+
+xmldsig:EventB-signature-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:SignatureElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement; class: Transition; claim: the signature's children gain SignedInfo, any objects, any key information, and the signature value. Clause 3.1.2 constructs that element. The formula is rejected: this family's Event-B fragment has no union, so children ≔ children ∪ {signature} cannot be written. The sentence is not weakened to a flag that forgets which parts were added. The part order is the signature shape."@en ;
+    rdfs:label "signature union Event-B coverage"@en .
+
+xmldsig:EventB-same-document-break a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: none; class: Undetermined; claim: unresolved. Clause 3.1.2 says XML or schema validation of a document with a same-document reference might introduce changes that break the signature. The edition does not choose that those changes occur. The XML pipeline stays on gufo-xml1.0 7cf79420a84b4269eefcb16cccf55d3fd5778bee. Schema assessment stays on gufo-xsd11-structures 726b7d1f2539075b5d550c7cb720a14604a2ea3e. Neither is restated."@en ;
+    rdfs:label "same-document break Event-B coverage"@en .
+
+xmldsig:EventB-unable-to-validate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreValidation" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#CoreValidation; carrier: none; class: Undetermined; claim: unresolved. Clause 3.2 says some valid signatures cannot be validated, because an application did not implement an optional part, will not execute an algorithm, or will not dereference a URI. The edition does not choose which of those reasons holds."@en ;
+    rdfs:label "unable to validate Event-B coverage"@en .
+
+xmldsig:EventB-comparison-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreValidation" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#CoreValidation; carrier: none; class: Undetermined; claim: unresolved. Clause 3.2 says the comparison uses the numeric value or the decoded octets, and it says to choose one. Different implementations may encode the same octets differently. The edition does not choose numeric comparison over octet comparison."@en ;
+    rdfs:label "comparison encoding Event-B coverage"@en .
+
+xmldsig:EventB-obtain-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:DataObject ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DataObject; class: Undetermined; claim: unresolved. Clause 3.2.1 obtains the data object by dereferencing the URI and applying the signer's transforms, or by another means such as a local cache. The edition does not choose one of those means."@en ;
+    rdfs:label "obtain data Event-B coverage"@en .
+
+xmldsig:EventB-digest-mismatch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceValidation" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: the generated digest differs from the stated digest, then validation fails. Clause 3.2.1 compares the two qualities and fails on any mismatch. The formula is rejected: this family's Event-B fragment has no inequality, so generated≠stated cannot be written. The sentence is not weakened to a boolean mismatch flag. The successful comparison, where the two qualities are the same individual, is the reference-validation machine. xmldsig:FailedCoreValidation stays the situation type and is not a second carrier for the inequality."@en ;
+    rdfs:label "digest mismatch Event-B coverage"@en .
+
+xmldsig:EventB-key-source a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmldsig:KeyInfoElement ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement; class: Undetermined; claim: unresolved. Clause 3.2.2 obtains keying information from KeyInfo or from an external source. The edition does not choose the source. The confirmation machine does not invent that choice."@en ;
+    rdfs:label "key source Event-B coverage"@en .

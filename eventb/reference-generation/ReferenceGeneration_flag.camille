@@ -1,0 +1,34 @@
+machine ReferenceGeneration_flag /* Concrete flag for ReferenceGeneration. phase is retained. digestTaken records that the digest quality was calculated. The gluing invariant is phase = digested exactly when digestTaken is TRUE. */
+
+refines ReferenceGeneration
+
+sees DigestCalculation
+
+variables
+  phase /* Retained from ReferenceGeneration. */
+  digestTaken /* A digest value has been calculated. Not a second digest class and not the Reference element. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_taken digestTaken∈BOOL
+  @glue phase=digested⇔digestTaken=TRUE /* Gluing invariant. The calculated digest is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_taken digestTaken ≔ FALSE
+  end
+
+  event digest /* Same data object as the abstract event, and record the calculation. */
+  refines digest
+  any data
+  where
+  @grd_phase phase=pending
+  @grd_data data∈DataObject
+  then
+  @act_phase phase ≔ digested
+  @act_taken digestTaken ≔ TRUE
+  end
+
+end
