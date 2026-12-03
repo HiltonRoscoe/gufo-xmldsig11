@@ -1,0 +1,87 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+
+# Accepted signature confirmation. Not part of the reasoned ontology. The
+# signature module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#signature-validation-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Signature signature-validation Event-B coverage"@en ;
+    rdfs:comment "Clause 3.2.2 and the signature-validation definition in section 10 of the 11 April 2013 recommendation. The development is eventb/signature-validation/."@en .
+
+xmldsig:EventB-confirm-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "context" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "ValueMatch.buc" ;
+    ebcov:rodinElement "SignatureValue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: the computed value and the stated value are qualities. The guard quantifies over that carrier. The set is not an enumeration. The quality stays disjoint from xmldsig:Signing and from xmldsig:SignatureValueElement."@en ;
+    rdfs:label "confirm value carrier Event-B coverage"@en .
+
+xmldsig:EventB-confirm-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ValueMatch.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: none; class: Transition; claim: phase is pending or confirmed. Enumerated machine state. Not a gUFO class and not xmldsig:SuccessfulCoreValidation."@en ;
+    rdfs:label "confirm phase Event-B coverage"@en .
+
+xmldsig:EventB-confirm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureValidation.bum" ;
+    ebcov:rodinElement "confirm" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "computed∈SignatureValue" ;
+    ebcov:guard "stated∈SignatureValue" ;
+    ebcov:guard "computed=stated" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ confirmed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: the canonical form is the form in use and the computed signature value is the stated value, then phase ≔ confirmed. Clause 3.2.2 confirms the value over that canonical form. Section 10 defines signature validation as that match. The signature algorithm stays a citation and is not a constant. Canonical XML's octet procedure stays on gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a and is not restated. The key source is a different sentence."@en ;
+    rdfs:label "confirm Event-B coverage"@en .
+
+xmldsig:EventB-confirm-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureValidation_flag.bum" ;
+    ebcov:rodinElement "confirm" ;
+    ebcov:refines "confirm" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "computed∈SignatureValue" ;
+    ebcov:guard "stated∈SignatureValue" ;
+    ebcov:guard "computed=stated" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ confirmed" ;
+    ebcov:action "valueMatched ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: the same confirmation, then phase ≔ confirmed and valueMatched ≔ TRUE. The concrete event records the acceptance. The flag is not an implementation of RSA, DSA, ECDSA, or HMAC."@en ;
+    rdfs:label "confirm refinement Event-B coverage"@en .
+
+xmldsig:EventB-confirm-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureValidation_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: phase=confirmed exactly when valueMatched is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "confirm gluing invariant"@en .
+
+xmldsig:EventB-value-matched a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-SignatureValidation" ;
+    ebcov:clauseNumber "sec-Definitions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignatureValidation_flag.bum" ;
+    ebcov:rodinElement "valueMatched" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValidation; carrier: none; class: Transition; claim: valueMatched records that the two signature qualities are the same individual. The flag is machine state. It is not a failure situation and not an algorithm."@en ;
+    rdfs:label "valueMatched flag Event-B coverage"@en .

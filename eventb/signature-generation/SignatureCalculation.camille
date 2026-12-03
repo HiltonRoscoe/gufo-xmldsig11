@@ -1,0 +1,13 @@
+context SignatureCalculation /* One signature value over signed information. Phase is machine state and is not a gUFO class. The signature algorithm is not a constant of this context. Canonical XML's octet procedure is not a constant of this context. The signature module does not import this file. */
+
+sets
+  Phase /* Whether the signature value has been calculated. */
+
+constants
+  pending
+  signed
+
+axioms
+  @phases partition(Phase,{pending},{signed}) /* The signature value is still absent, or it has been calculated. */
+
+end

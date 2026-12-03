@@ -1,0 +1,34 @@
+machine ReferenceValidation /* The definitions say the hash of the identified and transformed content matches the stated digest. Clause 3.2.1 canonicalizes SignedInfo before that comparison. A mismatch is a different sentence. */
+
+sees DigestMatch
+
+variables
+  phase /* Whether this reference comparison has accepted the digest. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event match /* Section 10, reference validation, after clause 3.2.1 has canonicalized SignedInfo. The content has been identified and transformed, and the generated digest is the stated digest. */
+  any generated stated identified transformed canonical
+  where
+  @grd_phase phase=pending
+  @grd_generated generated∈DigestValue
+  @grd_stated stated∈DigestValue
+  @grd_equal generated=stated
+  @grd_identified_bool identified∈BOOL
+  @grd_identified identified=TRUE
+  @grd_transformed_bool transformed∈BOOL
+  @grd_transformed transformed=TRUE
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ matched
+  end
+
+end
