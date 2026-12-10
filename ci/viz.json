@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xmldsig11",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "signature": "signature.ttl"
+  }
+}
