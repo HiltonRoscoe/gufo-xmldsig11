@@ -1,0 +1,26 @@
+machine ReferenceGeneration /* Clause 3.1.1 calculates the digest of one data object being signed. The set of reference elements is a different sentence. */
+
+sees DigestCalculation
+
+variables
+  phase /* Whether this data object's digest has been calculated. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event digest /* Clause 3.1.1. For one data object being signed, the digest value is calculated. */
+  any data
+  where
+  @grd_phase phase=pending
+  @grd_data data∈DataObject
+  then
+  @act_phase phase ≔ digested
+  end
+
+end

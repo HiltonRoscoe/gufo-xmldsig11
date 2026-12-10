@@ -1,0 +1,75 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+
+# One signature value. Not part of the reasoned ontology. The signature
+# module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#signature-generation-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Signature signature-generation Event-B coverage"@en ;
+    rdfs:comment "Clauses 3.1 and 3.1.2 of the 11 April 2013 recommendation. The development is eventb/signature-generation/."@en .
+
+xmldsig:EventB-sign-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SignatureCalculation.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: none; class: Transition; claim: phase is pending or signed. Enumerated machine state. Not a gUFO class and not a second signature value."@en ;
+    rdfs:label "signature phase Event-B coverage"@en .
+
+xmldsig:EventB-sign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureGeneration.bum" ;
+    ebcov:rodinElement "sign" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "references∈BOOL" ;
+    ebcov:guard "references=TRUE" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ signed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: phase=pending, references have been generated, and the canonical form is available, then phase ≔ signed. Clause 3.1 requires reference generation and the signature value. Clause 3.1.2 calculates that value over signed information after canonicalization. The two boolean guards are the conjunction. xmldsig:hasSignatureValue stays the link and is not a before and after inside OWL. The signature algorithm stays a citation. Canonical XML comment exclusion and relative-namespace failure stay on gufo-c14n11-20 d64026b466566262328db81c8875069ad673936a and are not restated. The element constructions are the rejected union sentences."@en ;
+    rdfs:label "sign Event-B coverage"@en .
+
+xmldsig:EventB-sign-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureGeneration_flag.bum" ;
+    ebcov:rodinElement "sign" ;
+    ebcov:refines "sign" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "references∈BOOL" ;
+    ebcov:guard "references=TRUE" ;
+    ebcov:guard "canonical∈BOOL" ;
+    ebcov:guard "canonical=TRUE" ;
+    ebcov:action "phase ≔ signed" ;
+    ebcov:action "valueTaken ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: phase=pending, references have been generated, and the canonical form is available, then phase ≔ signed and valueTaken ≔ TRUE. The concrete event records the calculation. The flag is not the signing event."@en ;
+    rdfs:label "sign refinement Event-B coverage"@en .
+
+xmldsig:EventB-sign-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:SignatureValue ;
+    ebcov:rodinComponent "SignatureGeneration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureValue; class: Transition; claim: phase=signed exactly when valueTaken is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "signature gluing invariant"@en .
+
+xmldsig:EventB-value-taken a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-CoreGeneration" ;
+    ebcov:clauseNumber "sec-SignatureGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignatureGeneration_flag.bum" ;
+    ebcov:rodinElement "valueTaken" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#Signing; carrier: none; class: Transition; claim: valueTaken records that the signature value was calculated. The flag is machine state. It is not xmldsig:SignatureValue and not xmldsig:Signing."@en ;
+    rdfs:label "valueTaken flag Event-B coverage"@en .

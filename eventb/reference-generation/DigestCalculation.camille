@@ -1,0 +1,14 @@
+context DigestCalculation /* One reference digest. DataObject is the octets being signed. Phase is machine state and is not a gUFO class. The digest algorithm is not a constant of this context. The signature module does not import this file. */
+
+sets
+  DataObject /* Individuals of xmldsig:DataObject. The octets are not the Reference element. */
+  Phase /* Whether the digest of this data object has been calculated. */
+
+constants
+  pending
+  digested
+
+axioms
+  @phases partition(Phase,{pending},{digested}) /* The digest is still absent, or it has been calculated. */
+
+end

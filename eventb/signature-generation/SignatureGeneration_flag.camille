@@ -1,0 +1,37 @@
+machine SignatureGeneration_flag /* Concrete flag for SignatureGeneration. phase is retained. valueTaken records that the signature value was calculated. The gluing invariant is phase = signed exactly when valueTaken is TRUE. */
+
+refines SignatureGeneration
+
+sees SignatureCalculation
+
+variables
+  phase /* Retained from SignatureGeneration. */
+  valueTaken /* A signature value has been calculated. Not the signing event and not the SignatureValue element. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_taken valueTaken∈BOOL
+  @glue phase=signed⇔valueTaken=TRUE /* Gluing invariant. The calculated value is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_taken valueTaken ≔ FALSE
+  end
+
+  event sign /* Same enabling condition as the abstract event, and record the calculation. */
+  refines sign
+  any references canonical
+  where
+  @grd_phase phase=pending
+  @grd_references_bool references∈BOOL
+  @grd_references references=TRUE
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ signed
+  @act_taken valueTaken ≔ TRUE
+  end
+
+end

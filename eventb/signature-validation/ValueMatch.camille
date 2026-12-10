@@ -1,0 +1,14 @@
+context ValueMatch /* A signature validation that accepts because the two signature-value qualities are the same individual. SignatureValue is the quality, not the SignatureValue element and not the signing event. Phase is machine state and is not a gUFO class. The signature algorithm is not a constant of this context. The signature module does not import this file. */
+
+sets
+  SignatureValue /* Individuals of xmldsig:SignatureValue. The quality is not the signing and not the element. */
+  Phase /* Whether the computed signature value has matched the stated value. */
+
+constants
+  pending
+  confirmed
+
+axioms
+  @phases partition(Phase,{pending},{confirmed}) /* The confirmation has not accepted the value, or the two signature qualities are the same. */
+
+end

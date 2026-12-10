@@ -1,0 +1,73 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmldsig: <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+
+# One reference digest. Not part of the reasoned ontology. The signature
+# module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#reference-generation-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XML Signature reference-generation Event-B coverage"@en ;
+    rdfs:comment "Clause 3.1.1 of the 11 April 2013 recommendation. The development is eventb/reference-generation/."@en .
+
+xmldsig:EventB-digest-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "context" ;
+    ebcov:subject xmldsig:DataObject ;
+    ebcov:rodinComponent "DigestCalculation.buc" ;
+    ebcov:rodinElement "DataObject" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DataObject; class: Transition; claim: one data object is being signed. The guard quantifies over that carrier. The set is not an enumeration and adds no member. The octets are not the Reference element."@en ;
+    rdfs:label "digest data object Event-B coverage"@en .
+
+xmldsig:EventB-digest-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DigestCalculation.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: none; class: Transition; claim: phase is pending or digested. Enumerated machine state. Not a gUFO class and not a second digest."@en ;
+    rdfs:label "digest phase Event-B coverage"@en .
+
+xmldsig:EventB-digest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceGeneration.bum" ;
+    ebcov:rodinElement "digest" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "data∈DataObject" ;
+    ebcov:action "phase ≔ digested" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: phase=pending and one data object, then phase ≔ digested. Clause 3.1.1 calculates the digest value over that data object. The after-state is that the digest quality has been calculated. xmldsig:inheresInReference stays the functional link. The digest algorithm stays a citation and is not a constant. One data object is the whole machine; the set of reference elements is the rejected union sentence."@en ;
+    rdfs:label "digest Event-B coverage"@en .
+
+xmldsig:EventB-digest-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceGeneration_flag.bum" ;
+    ebcov:rodinElement "digest" ;
+    ebcov:refines "digest" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "data∈DataObject" ;
+    ebcov:action "phase ≔ digested" ;
+    ebcov:action "digestTaken ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: phase=pending and one data object, then phase ≔ digested and digestTaken ≔ TRUE. The concrete event records the calculation. The flag is not a second digest class."@en ;
+    rdfs:label "digest refinement Event-B coverage"@en .
+
+xmldsig:EventB-digest-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmldsig:DigestValue ;
+    ebcov:rodinComponent "ReferenceGeneration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: https://hiltonroscoe.com/ns/gufo/xmldsig#DigestValue; class: Transition; claim: phase=digested exactly when digestTaken is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "digest gluing invariant"@en .
+
+xmldsig:EventB-digest-taken a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "sec-ReferenceGeneration" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReferenceGeneration_flag.bum" ;
+    ebcov:rodinElement "digestTaken" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmldsig#ReferenceGeneration; carrier: none; class: Transition; claim: digestTaken records that the digest quality was calculated. The flag is machine state. It is not xmldsig:DigestValue and not xmldsig:DigestValueElement."@en ;
+    rdfs:label "digestTaken flag Event-B coverage"@en .

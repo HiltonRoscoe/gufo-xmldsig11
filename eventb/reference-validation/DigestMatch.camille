@@ -1,0 +1,14 @@
+context DigestMatch /* A reference validation that accepts because the two digest qualities are the same individual. DigestValue is the quality, not the DigestValue element. Phase is machine state and is not a gUFO class. Inequality is not a formula of this context. The signature module does not import this file. */
+
+sets
+  DigestValue /* Individuals of xmldsig:DigestValue. The quality is not the element that spells it. */
+  Phase /* Whether the generated digest has matched the stated digest. */
+
+constants
+  pending
+  matched
+
+axioms
+  @phases partition(Phase,{pending},{matched}) /* The comparison has not accepted the reference, or the two digest qualities are the same. */
+
+end

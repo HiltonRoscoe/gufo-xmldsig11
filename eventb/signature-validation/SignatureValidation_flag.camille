@@ -1,0 +1,38 @@
+machine SignatureValidation_flag /* Concrete flag for SignatureValidation. phase is retained. valueMatched records the accepted confirmation. The gluing invariant is phase = confirmed exactly when valueMatched is TRUE. */
+
+refines SignatureValidation
+
+sees ValueMatch
+
+variables
+  phase /* Retained from SignatureValidation. */
+  valueMatched /* The computed signature value is the stated value. Not a failure class and not an algorithm. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_matched valueMatched∈BOOL
+  @glue phase=confirmed⇔valueMatched=TRUE /* Gluing invariant. Confirmation is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_matched valueMatched ≔ FALSE
+  end
+
+  event confirm /* Same equal signature qualities as the abstract event, and record the confirmation. */
+  refines confirm
+  any computed stated canonical
+  where
+  @grd_phase phase=pending
+  @grd_computed computed∈SignatureValue
+  @grd_stated stated∈SignatureValue
+  @grd_equal computed=stated
+  @grd_canonical_bool canonical∈BOOL
+  @grd_canonical canonical=TRUE
+  then
+  @act_phase phase ≔ confirmed
+  @act_matched valueMatched ≔ TRUE
+  end
+
+end
